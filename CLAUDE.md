@@ -38,7 +38,7 @@ Pre-commit hook is wired via `git config core.hooksPath .githooks` (set by the `
 
 ## Architecture
 
-React 18 + Vite 5, no backend framework, no CSS framework, no React Router.
+React 18 + Vite 7, no backend framework, no CSS framework, no React Router.
 
 **Routing:** real paths (`/our-story`), not hash fragments. `src/data/routes.js` is the single source of truth — `ROUTES` holds each page's `key`, `path`, `title` and `description`; `src/pages/registry.js` maps `key` to component.
 
