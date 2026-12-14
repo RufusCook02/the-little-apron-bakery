@@ -44,7 +44,7 @@ grows.
 
 ## Tech stack
 
-- **React 18** + **Vite 5** — no router library; real paths driven by a small
+- **React 18** + **Vite 7** — no router library; real paths driven by a small
   History API router in `App.jsx`, with every route prerendered to static HTML
   at build time so crawlers see full content without running JavaScript
 - **Plain CSS** — global classes in `src/index.css` plus per-component inline
