@@ -91,12 +91,41 @@ textarea {
   color: #36423d;
 }
 
+/* ── Home marquee ──
+   The track holds N identical copies (N = --marquee-copies, set where the
+   copies are rendered) and slides left by exactly one copy, then restarts:
+   copy 2 is then where copy 1 began, so the loop has no jump. The spacing
+   between copies is each copy's own padding, so it is inside that one-copy
+   distance. The old version had two copies, a flex gap outside its -50% maths
+   and, wider than ~840px, less text than viewport, which is what scrolled
+   blank strip into view. It stays full while (N - 1) copies cover the
+   viewport. Same speed as before: one copy per 22s. */
+.la-marquee {
+  overflow: hidden;
+}
+.la-marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: laMarquee 22s linear infinite;
+}
+.la-marquee-track > span {
+  flex: none;
+  padding-right: 42px;
+}
 @keyframes laMarquee {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% / var(--marquee-copies, 2)));
+  }
+}
+/* Static, rather than the global rule's 0.01ms run, so the text simply sits
+   still from the first copy. */
+@media (prefers-reduced-motion: reduce) {
+  .la-marquee-track {
+    animation: none;
   }
 }
 @keyframes laFade {
@@ -337,8 +366,15 @@ textarea:focus {
 .la-drop-caret {
   transition: transform 0.2s;
 }
-.la-drop:hover .la-drop-caret,
-.la-drop:focus-within .la-drop-caret {
+/* Open on hover, or while keyboard focus is inside. Not :focus-within: a mouse
+   click leaves focus on the clicked link (in-app navigation never moves it),
+   which held the menu open after the pointer left. A mouse click doesn't
+   match :focus-visible; Tab does. Separate rules, not a selector list, so a
+   browser without :has() still gets the hover rule. */
+.la-drop:hover .la-drop-caret {
+  transform: rotate(180deg);
+}
+.la-drop:has(:focus-visible) .la-drop-caret {
   transform: rotate(180deg);
 }
 .la-drop-menu {
@@ -354,11 +390,38 @@ textarea:focus {
     transform 0.2s,
     visibility 0.2s;
 }
-.la-drop:hover .la-drop-menu,
-.la-drop:focus-within .la-drop-menu {
+.la-drop:hover .la-drop-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+.la-drop:has(:focus-visible) .la-drop-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Without :has(), fall back to the old focus-within so the menu still opens
+   for keyboard users. */
+@supports not selector(:has(*)) {
+  .la-drop:focus-within .la-drop-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+/* Set by NavDrop in Header.jsx after a mouse click on one of its links or on
+   Escape, and cleared when the pointer leaves or focus leaves the menu. Without
+   it the menu would stay open under the pointer after navigating. Desktop
+   only: in the mobile drawer the submenu is always shown. */
+@media (min-width: 901px) {
+  .la-drop.la-drop-dismissed .la-drop-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+  }
+  .la-drop.la-drop-dismissed .la-drop-caret {
+    transform: none;
+  }
 }
 .la-drop-panel {
   display: flex;
@@ -522,13 +585,16 @@ textarea:focus {
   font-size: 12px;
   font-weight: 700;
   color: #8fb0a4;
-  margin-bottom: 16px;
+  /* Small, because the first link's 44px box already has ~10px of space above
+     its text. */
+  margin-bottom: 6px;
 }
 .la-footer-links {
   display: flex;
   flex-direction: column;
-  /* .footer-link is now 44px tall in its own right, which supplies the spacing
-     that this gap used to. */
+  /* .footer-link is 44px tall in its own right, which supplies the spacing
+     that this gap used to. That makes 44px the line pitch, and the tightest
+     it can go: any closer and adjacent links' tap targets would overlap. */
   gap: 0;
   font-family: 'Mulish', sans-serif;
   font-size: 14.5px;
