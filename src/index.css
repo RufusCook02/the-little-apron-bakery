@@ -585,16 +585,17 @@ textarea:focus {
   font-size: 12px;
   font-weight: 700;
   color: #8fb0a4;
-  /* Small, because the first link's 44px box already has ~10px of space above
-     its text. */
+  /* Small, because the first item's row adds its own space above the text:
+     ~10px in a 44px touch row, ~3px in a 30px mouse row (see below). */
   margin-bottom: 6px;
 }
 .la-footer-links {
   display: flex;
   flex-direction: column;
-  /* .footer-link is 44px tall in its own right, which supplies the spacing
-     that this gap used to. That makes 44px the line pitch, and the tightest
-     it can go: any closer and adjacent links' tap targets would overlap. */
+  /* Each row's own height supplies the spacing, so the gap is 0 and the row
+     height is the line pitch: 44px for touch, 30px for a mouse (the
+     fine-pointer rule below). Any gap or overlay on top would either loosen
+     the lines again or make adjacent targets overlap. */
   gap: 0;
   font-family: 'Mulish', sans-serif;
   font-size: 14.5px;
@@ -606,6 +607,15 @@ textarea:focus {
 }
 .la-footer-muted {
   color: #9fb6ac;
+}
+/* Mouse and trackpad only: tighter lines. The 44px --tap minimum is for
+   fingers; a fine pointer gets 30px rows, still above WCAG 2.5.8's 24px.
+   Touch devices (hover: none / pointer: coarse) keep the 44px rows above.
+   Real row height, no gap and no hit-area overlay, so targets never overlap. */
+@media (hover: hover) and (pointer: fine) {
+  .la-footer-links > :is(.footer-link, .la-footer-muted) {
+    min-height: 30px;
+  }
 }
 .la-footer-bar {
   max-width: 1200px;
