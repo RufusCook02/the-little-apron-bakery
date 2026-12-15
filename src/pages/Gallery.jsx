@@ -56,9 +56,19 @@ export default function Gallery() {
               lineHeight: 1.78,
             }}
           >
-            A look through cakes we've loved making — birthdays, weddings, baby
-            showers and everything in between. Spot something you like? Bring it
-            along to your enquiry.
+            A look through cakes we've loved making – birthdays, weddings, baby
+            showers and everything in between. Spot something you like?{' '}
+            <a
+              href="/order"
+              style={{
+                color: '#4f6f66',
+                fontWeight: 600,
+                textDecoration: 'underline',
+              }}
+            >
+              Let us know
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -132,8 +142,8 @@ export default function Gallery() {
               margin: '0 auto 28px',
             }}
           >
-            Tell us the date, the size and the look you're after — inspiration
-            photos welcome — and we'll come back to you with a quote.
+            Tell us the date, the size and the look you're after, and we'll come
+            back to you with a quote.
           </p>
           <a href="/order" className="btn-primary">
             Start your enquiry →
