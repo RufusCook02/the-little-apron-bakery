@@ -7,6 +7,7 @@ import Home from './Home.jsx'
 import OurStory from './OurStory.jsx'
 import SweetStuff from './SweetStuff.jsx'
 import SignatureCakes from './SignatureCakes.jsx'
+import CakePage from './CakePage.jsx'
 import Cupcakes from './Cupcakes.jsx'
 import Workshops from './Workshops.jsx'
 import Gallery from './Gallery.jsx'
@@ -17,12 +18,17 @@ import Faqs from './Faqs.jsx'
 import Terms from './Terms.jsx'
 import CakeCare from './CakeCare.jsx'
 import NotFound from './NotFound.jsx'
+import { sig } from '../data/cakes.js'
+import { cakeRouteKey } from '../data/routes.js'
 
 export const PAGES = {
   home: Home,
   'our-story': OurStory,
   'sweet-stuff': SweetStuff,
   signature: SignatureCakes,
+  // One shared page component for every signature cake, keyed the same way
+  // routes.js generates their routes: 'signature-blank-canvas', and so on.
+  ...Object.fromEntries(sig.map((c) => [cakeRouteKey(c.slug), CakePage])),
   cupcakes: Cupcakes,
   workshops: Workshops,
   gallery: Gallery,

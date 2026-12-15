@@ -326,6 +326,240 @@ textarea:focus {
   box-shadow: 0 22px 38px -24px rgba(79, 111, 102, 0.45);
 }
 
+/* ── Signature cakes: listing badge, cake pages, enquiry form ──
+   The /signature card badge, each /signature/<slug> page
+   (src/pages/CakePage.jsx), its accordion (src/components/Accordion.jsx) and
+   its enquiry form (src/components/CakeEnquiryForm.jsx). */
+
+/* "From $X" on the /signature cards, in the green and white of .btn-sm-green. */
+.la-from-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #4f6f66;
+  color: #fff;
+  font-family: 'Mulish', sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 15px;
+  border-radius: 999px;
+}
+
+.la-breadcrumb ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  margin-bottom: 18px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13.5px;
+  color: #6a7872;
+}
+.la-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.la-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: #4f6f66;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.la-breadcrumb-sep {
+  color: #9dbcae;
+}
+
+/* Photo and accordion on the left, name, price, copy and form on the right.
+   The source order is photo, info, details, so stacked at 900px and below the
+   name and form follow the photo directly and the fine print comes last,
+   rather than three accordions sitting between the photo and the cake's
+   name. */
+.la-cake {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'photo info'
+    'details info';
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
+  row-gap: 28px;
+  align-items: start;
+}
+.la-cake-photo {
+  grid-area: photo;
+}
+.la-cake-info {
+  grid-area: info;
+}
+.la-cake-details {
+  grid-area: details;
+}
+
+.la-accordion {
+  border-top: 1px solid rgba(79, 111, 102, 0.2);
+}
+.la-accordion-item {
+  border-bottom: 1px solid rgba(79, 111, 102, 0.2);
+}
+.la-accordion-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--tap);
+  padding: 14px 4px;
+  cursor: pointer;
+  font-family: 'Mulish', sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4f6f66;
+}
+.la-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+/* A plus drawn with two gradient bars, so there is no "+" character for a
+   screen reader to read out after the panel's name. Open, the vertical bar
+   collapses and it reads as a minus. */
+.la-accordion-summary::after {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(#4f6f66, #4f6f66) center / 14px 2px no-repeat,
+    linear-gradient(#4f6f66, #4f6f66) center / 2px 14px no-repeat;
+  transition: background-size 0.2s;
+}
+.la-accordion-item[open] > .la-accordion-summary::after {
+  background-size:
+    14px 2px,
+    2px 0;
+}
+.la-accordion-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 4px 20px;
+}
+
+.la-enquiry {
+  position: relative;
+  background: #f6fbf3;
+  border: 1px solid rgba(79, 111, 102, 0.12);
+  border-radius: 24px;
+  padding: 30px 30px 32px;
+}
+.la-enquiry-sent {
+  text-align: center;
+  padding: 40px 30px;
+}
+.la-enquiry-sent:focus {
+  outline: none;
+}
+.la-enquiry-hint {
+  font-family: 'Mulish', sans-serif;
+  font-size: 13.5px;
+  color: #6a7872;
+  margin-bottom: 18px;
+}
+.la-enquiry-fields {
+  display: grid;
+  gap: 16px;
+}
+.la-enquiry-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 18px;
+}
+.la-label {
+  display: block;
+  margin-bottom: 7px;
+  font-family: 'Mulish', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #4f6f66;
+}
+.la-label-optional {
+  font-weight: 400;
+  color: #6a7872;
+}
+/* Font size comes from the global 16px on inputs, which is what stops iOS
+   zooming into a focused field. */
+.la-input {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 16px;
+  border: 1px solid rgba(79, 111, 102, 0.25);
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* "Pair it with": the whole tile is clickable through the title link's
+   overlay, while the link's accessible name stays just the title. */
+.la-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.la-pair-tile {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(79, 111, 102, 0.12);
+}
+.la-pair-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.la-pair-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 900px) {
+  .la-cake {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'photo'
+      'info'
+      'details';
+    grid-template-rows: auto;
+    row-gap: 32px;
+  }
+}
+@media (max-width: 700px) {
+  .la-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .la-pair-tile img {
+    aspect-ratio: 3 / 2;
+  }
+}
+@media (max-width: 480px) {
+  .la-enquiry {
+    padding: 24px 20px 26px;
+  }
+  .la-enquiry-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ── Nav ── */
 .la-burger {
   display: none;

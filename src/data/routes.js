@@ -6,7 +6,11 @@
 // apart from the PAGES map in src/pages/registry.js.
 //
 // `key` deliberately matches the old hash-route names, so
-// `npm run screenshot -- --route signature` keeps working.
+// `npm run screenshot -- --route signature` keeps working. Each signature cake
+// also gets its own route, generated from src/data/cakes.js by `cakeRoute`
+// below, e.g. `npm run screenshot -- --route signature-blank-canvas`.
+
+import { sig, fromPrice } from './cakes.js'
 
 // `origin` is the canonical production domain. It is the ONLY place the domain
 // is written in application code — every canonical, og:url and sitemap entry
@@ -21,6 +25,24 @@ export const SITE = {
   origin: 'https://the-little-apron-bakery.vercel.app',
   name: 'The Little Apron',
   defaultImage: '/assets/logo-landscape.png',
+}
+
+// One page per signature cake, at /signature/<slug>, all rendered by
+// src/pages/CakePage.jsx. `cake` is the slug the page looks the cake up by, and
+// `image` becomes the page's og:image / twitter:image.
+export const cakeRouteKey = (slug) => `signature-${slug}`
+
+function cakeRoute(cake) {
+  return {
+    key: cakeRouteKey(cake.slug),
+    label: cake.name,
+    parent: 'signature',
+    path: `/signature/${cake.slug}`,
+    title: `${cake.name} | The Little Apron`,
+    description: `${cake.name} signature cake from $${fromPrice(cake)}, handmade in Hamilton, NZ. ${cake.blurb} Choose your size, flavour and colour.`,
+    cake: cake.slug,
+    image: cake.img,
+  }
 }
 
 export const ROUTES = [
@@ -55,8 +77,9 @@ export const ROUTES = [
     path: '/signature',
     title: 'Signature Cakes & Pricing | The Little Apron',
     description:
-      'Nine signature cake designs with sizes and pricing — floral, drip, vintage bow, hearts and buttercream, canvas and more. Handmade in Hamilton, NZ.',
+      'Nine signature cake styles with set pricing: Blank Canvas, Unicorn, Vintage Frills, Drip, Willy Wonka, Floral and more. Handmade in Hamilton, NZ.',
   },
+  ...sig.map(cakeRoute),
   {
     key: 'cupcakes',
     label: 'Cupcakes',
@@ -149,6 +172,20 @@ export const NOT_FOUND = {
 
 export const ROUTE_BY_KEY = Object.fromEntries(ROUTES.map((r) => [r.key, r]))
 export const ROUTE_BY_PATH = Object.fromEntries(ROUTES.map((r) => [r.path, r]))
+
+// Home down to `route`, following `parent` keys: for a cake page that is
+// Home > Sweet Stuff > Signature Cakes > <cake>. Shared by the BreadcrumbList
+// in src/lib/schema.js and the visible breadcrumb on each cake page, so the two
+// can't disagree. Returns [] for home itself.
+export function trailFor(route) {
+  const trail = []
+  let current = route
+  while (current && current.key !== 'home') {
+    trail.unshift(current)
+    current = current.parent ? ROUTE_BY_KEY[current.parent] : null
+  }
+  return trail.length ? [ROUTE_BY_KEY.home, ...trail] : []
+}
 
 // '/Our-Story/' -> '/our-story'. '/' stays '/'.
 export function normalisePath(pathname) {

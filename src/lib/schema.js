@@ -5,9 +5,15 @@
 // `unconfirmed` in the source data — structured data is a stronger claim than
 // body copy, and a wrong one is worse than a missing one.
 
-import { SITE, ROUTES, ROUTE_BY_KEY } from '../data/routes.js'
+import {
+  SITE,
+  ROUTES,
+  ROUTE_BY_KEY,
+  cakeRouteKey,
+  trailFor,
+} from '../data/routes.js'
 import { SOCIALS } from '../data/socials.js'
-import { sig } from '../data/cakes.js'
+import { sig, SIG_BY_SLUG } from '../data/cakes.js'
 import { faqs } from '../data/faqs.jsx'
 
 const abs = (path) => `${SITE.origin}${path}`
@@ -54,18 +60,11 @@ function website() {
   }
 }
 
-// Home > Sweet Stuff > Signature Cakes, following the site's real structure via
-// the optional `parent` key in routes.js.
+// Home > Sweet Stuff > Signature Cakes (> <cake>), following the site's real
+// structure via the optional `parent` key in routes.js.
 function breadcrumbs(route) {
-  const trail = []
-  let current = route
-  while (current && current.key !== 'home') {
-    trail.unshift(current)
-    current = current.parent ? ROUTE_BY_KEY[current.parent] : null
-  }
-  if (!trail.length) return null
-
-  const items = [ROUTE_BY_KEY.home, ...trail]
+  const items = trailFor(route)
+  if (!items.length) return null
   return {
     '@type': 'BreadcrumbList',
     itemListElement: items.map((r, i) => ({
@@ -77,44 +76,35 @@ function breadcrumbs(route) {
   }
 }
 
-// '4" 4 layered — $110' -> 110. 'Priced on enquiry' -> nothing.
-function pricesOf(cake) {
-  return cake.prices
-    .map((tier) => /\$(\d+(?:\.\d+)?)/.exec(tier))
-    .filter(Boolean)
-    .map((m) => Number(m[1]))
-}
-
-function cakeProducts() {
-  return sig.map((cake) => {
-    const prices = pricesOf(cake)
-    return {
-      '@type': 'Product',
-      name: cake.name,
-      description: cake.blurb,
-      image: abs(cake.img),
-      brand: { '@type': 'Brand', name: SITE.name },
-      // Baby Bean is priced on enquiry, so it gets no offers block rather than
-      // a made-up price.
-      ...(prices.length
-        ? {
-            offers: {
-              '@type': 'AggregateOffer',
-              priceCurrency: 'NZD',
-              lowPrice: Math.min(...prices),
-              // Only when there genuinely is a range. Mini Me lists a single
-              // "from $50" tier, and low === high would assert a fixed price.
-              ...(Math.max(...prices) > Math.min(...prices)
-                ? { highPrice: Math.max(...prices) }
-                : {}),
-              offerCount: prices.length,
-              availability: 'https://schema.org/InStock',
-              seller: { '@id': ORG_ID },
-            },
-          }
-        : {}),
-    }
-  })
+// One Product per cake. The same @id on /signature (all nine) and on the
+// cake's own page, so a crawler reads them as one product, not two.
+function cakeProduct(cake) {
+  const prices = cake.sizes.map((s) => s.price)
+  const low = Math.min(...prices)
+  const high = Math.max(...prices)
+  // A "from" price (Mini Me) is a starting point, not a ceiling, so it never
+  // gets a highPrice. Nor does a single tier: low === high would assert a
+  // fixed price.
+  const isRange = high > low && !cake.sizes.some((s) => s.from)
+  const url = abs(ROUTE_BY_KEY[cakeRouteKey(cake.slug)].path)
+  return {
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: cake.name,
+    url,
+    description: cake.description.join(' '),
+    image: abs(cake.img),
+    brand: { '@type': 'Brand', name: SITE.name },
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'NZD',
+      lowPrice: low,
+      ...(isRange ? { highPrice: high } : {}),
+      offerCount: prices.length,
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': ORG_ID },
+    },
+  }
 }
 
 function faqPage() {
@@ -139,7 +129,8 @@ export function schemaFor(route) {
   const crumbs = breadcrumbs(route)
   if (crumbs) graph.push(crumbs)
 
-  if (route.key === 'signature') graph.push(...cakeProducts())
+  if (route.key === 'signature') graph.push(...sig.map(cakeProduct))
+  if (route.cake) graph.push(cakeProduct(SIG_BY_SLUG[route.cake]))
   if (route.key === 'faqs') graph.push(faqPage())
 
   return { '@context': 'https://schema.org', '@graph': graph }

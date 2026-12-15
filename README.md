@@ -20,23 +20,25 @@ grows.
 
 ## Features
 
-- **13 pages** — home, our story, sweet stuff, signature cakes, cupcakes,
-  workshops, gallery, order, contact, blog, FAQs, cake care, terms
+- **22 pages** — home, our story, sweet stuff, signature cakes, cupcakes,
+  workshops, gallery, order, contact, blog, FAQs, cake care, terms, plus a page
+  for each of the nine signature cakes (`/signature/blank-canvas` and so on)
 - **Responsive layout** built mobile-first and reviewed at 390 / 820 / 1440px,
   with a shared type scale, a keyboard-accessible mobile drawer, 44px tap
   targets and no horizontal scroll on any route
 - **Prerendered for search** — every page is a real URL emitted as static HTML
   at build time, with its own title, meta description and canonical, so
   crawlers that don't run JavaScript still see the full content
-- **Three working forms** — custom cake orders (with reference-photo upload),
-  workshop bookings, and general contact — all delivering email through a single
-  serverless function
+- **Four working forms** — custom cake orders (with reference-photo upload),
+  signature cake enquiries (on every cake page), workshop bookings, and general
+  contact — all delivering email through a single serverless function
 - **Spam mitigation** — honeypot field plus a minimum time-to-submit check, with
   blocked submissions returning a fake success so bots get no signal
 - **Attachment handling** — image uploads validated by extension, capped at five
   files, and size-limited below the serverless request ceiling
-- **Signature cake gallery** driven from a single data file, so pricing and
-  designs are updated in one place
+- **Signature cakes** driven from a single data file (`src/data/cakes.js`):
+  the listing, each cake's own page and enquiry form, the home preview and the
+  structured data all read it, so pricing and designs are updated in one place
 - **Responsive images** — AVIF and WebP served at the size they actually
   render, cutting the home page's image payload by roughly 93%
 - The blog page is scaffolded with placeholder posts marked "coming soon" —
@@ -87,7 +89,8 @@ scripts/        Image optimisation + screenshot tooling
 src/
   App.jsx       Client-side routing + shared form submission handler
   entry-server.jsx  Prerender entry (build-time only)
-  components/   Header, Footer, Img, WaveDivider, ImageSlider
+  components/   Header, Footer, Img, WaveDivider, ImageSlider, Accordion,
+                CakeEnquiryForm
   data/         routes.js (paths + per-page metadata), cakes, gallery, socials
   lib/          head.js (metadata), navigation.js (link interception)
   pages/        One component per route, plus registry.js

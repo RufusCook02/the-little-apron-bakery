@@ -78,7 +78,9 @@ Route keys are defined in [src/data/routes.js](src/data/routes.js) — that file
 source of truth, so read it rather than trusting a list here. Map each changed page
 component to its key (via `PAGES` in [src/pages/registry.js](src/pages/registry.js)) and
 shoot **every** affected route. `not-found` is also shootable even though it isn't in
-`ROUTES`. A change to a shared component (`Header`, `Footer`, `WaveDivider`) affects every
+`ROUTES`. Each signature cake page has its own key, `signature-<slug>` (e.g.
+`signature-blank-canvas`), generated from `src/data/cakes.js`; they all share
+`CakePage.jsx`, so a change to that page needs one or two cakes, not all nine. A change to a shared component (`Header`, `Footer`, `WaveDivider`) affects every
 page — shoot `home` plus one other page that uses it, and say in the PR that the rest
 share the same component.
 
