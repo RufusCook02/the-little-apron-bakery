@@ -95,6 +95,9 @@ export default function Footer() {
             <a href="/gallery" className="footer-link">
               Gallery
             </a>
+            <a href="/blog" className="footer-link">
+              Blog
+            </a>
             <a href="/workshops" className="footer-link">
               Workshops
             </a>
