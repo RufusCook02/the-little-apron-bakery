@@ -1,40 +1,41 @@
 import Img from '../components/Img.jsx'
 
+// Cushla's terms, verbatim from her August 2026 change doc apart from
+// punctuation fixes. Each section is a heading plus one or more paragraphs.
 const sections = [
   {
-    heading: 'Ordering',
-    body: "All cakes are made to order via our enquiry form or by contacting us directly. Submitting an enquiry doesn't guarantee a booking — we'll confirm availability and pricing by email or phone, and your order is only secured once a deposit has been paid.",
+    heading: 'Payment policy',
+    paragraphs: [
+      "Upon confirming you'd like to proceed with the order quoted, The Little Apron will issue an invoice with payment details. To secure your booking, The Little Apron requires a 50% non-refundable deposit.",
+      'The remaining balance must be received 7 days before the collection/delivery date. You are welcome to pay the full invoice amount upfront, or in multiple payments, provided the total is received 7 days before your agreed collection/delivery date.',
+      'All prices are in NZD. Payment instructions are provided on your invoice.',
+    ],
   },
   {
-    // Placeholder: confirm actual deposit % and payment methods with Cushla before publishing
-    heading: 'Deposits & payment',
-    body: 'A non-refundable deposit of 50% is required to confirm your booking, with the remaining balance due 7 days before collection. We accept bank transfer or eftpos on collection. Prices are correct at the time of quoting and may vary based on design complexity, size, and add-ons.',
+    heading: 'Collection/delivery policy',
+    paragraphs: [
+      'The Little Apron will package your order as safely as possible in preparation for transit. Once you or a nominated person has collected your order from The Little Apron, we are no longer responsible for any damage or loss to the product. No refunds or exchanges will be provided for any loss or damage that occurs during transit.',
+      'We will not be held liable for products that have been placed where there is the possibility of melting or spoilage due to sunlight, heat, or improper storage.',
+    ],
   },
   {
-    // Placeholder: confirm actual lead times with Cushla before publishing
-    heading: 'Lead times',
-    body: "We recommend booking at least 2 weeks in advance for celebration cakes, and 2 months or more for wedding or large event cakes. Last-minute enquiries are welcome but can't always be accommodated.",
+    heading: 'Cancellation policy',
+    paragraphs: [
+      'We understand that life happens! If you wish to cancel your order, we require this in writing via email.',
+      'Regardless of the notice given, the cost of florals and custom toppers is at the discretion of The Little Apron as to whether it will be refunded. This is due to us needing to pay non-refundable invoices to our suppliers to secure these items. If you cancel your order and we have already received your custom topper, you will not receive a refund; however, you may keep the topper.',
+      'If you cancel more than 7 days before your agreed collection/delivery date, The Little Apron will retain the 50% deposit paid, but refund the remaining invoice balance if paid (excluding florals & toppers).',
+      'If you cancel within 24 hours of your agreed collection/delivery date, The Little Apron will retain the full invoice amount.',
+      'If you do not show up at the agreed collection time, The Little Apron will attempt to contact you three times over 1 hour before cancelling your order and retaining the full invoice amount. If contact is made and you require a new pick-up time, we reserve the right to cancel your order and retain the full invoice amount if we cannot accommodate the new time.',
+      'We cannot guarantee freshness or availability for alternative pick-up times outside your original slot.',
+      'Should you need to change the date of your order, this will be subject to availability, and any refund is at our discretion.',
+    ],
   },
   {
-    // Placeholder: confirm change/cancellation windows with Cushla before publishing
-    heading: 'Changes & cancellations',
-    body: "Changes to size, flavour, or design can be made up to 7 days before your collection date, subject to availability. Cancellations made within 7 days of collection may not be eligible for a refund of the deposit. If you need to reschedule, get in touch as early as possible and we'll do our best to accommodate a new date.",
-  },
-  {
-    heading: 'Collection',
-    body: "Cakes are made to order for pickup in Hamilton, Waikato on the date agreed at booking. Please collect at the confirmed time — cakes left uncollected beyond the end of that day may not be held. Once your cake leaves our care, we're not responsible for damage caused by transport, handling, or storage.",
-  },
-  {
-    heading: 'Allergens',
-    body: "Our kitchen bakes with wheat, eggs, dairy, and nuts, and cannot guarantee an allergen-free environment. We're happy to accommodate some dietary requirements where possible — please tell us in your enquiry — but cannot guarantee zero cross-contamination. Customers with severe allergies should let us know before booking so we can talk through what's realistic.",
-  },
-  {
-    heading: 'Design & inspiration images',
-    body: "Images you send as inspiration are used solely to plan your cake. We do our best to match colours, themes, and designs, but as every cake is handmade, exact replication (especially of complex fondant work or piping) can't be guaranteed.",
-  },
-  {
-    heading: 'Photography & marketing use',
-    body: "Photos of your cake may be shared on our website and social channels for promotional purposes. If you'd prefer your cake isn't featured, just let us know when booking.",
+    heading: 'Refund policy',
+    paragraphs: [
+      'Each creation that leaves our kitchen is one we are proud of. By placing an order with The Little Apron you acknowledge that you have viewed our gallery and appreciate our style of decorating. For this reason, no refunds or exchanges will be offered due to dissatisfaction with colour, design, or decoration.',
+      'If you are unhappy with the quality or taste of your order, please contact us and return the product within 24 hours of collection/delivery so we can assess it. As taste is subjective and preferences vary amongst individuals, refunds are not automatically granted on the basis of taste alone. Resolutions, including any refund or exchange, are assessed on a case-by-case basis at the discretion of The Little Apron. No refunds or exchanges will be offered for orders that have been consumed.',
+    ],
   },
 ]
 
@@ -93,7 +94,8 @@ export default function Terms() {
               lineHeight: 1.78,
             }}
           >
-            A few things to know before booking your cake with us.
+            By submitting an enquiry and/or paying a deposit, you are confirming
+            you agree to the following terms and conditions.
           </p>
         </div>
       </section>
@@ -109,8 +111,8 @@ export default function Terms() {
             gap: 34,
           }}
         >
-          {sections.map((s, i) => (
-            <div key={i}>
+          {sections.map((s) => (
+            <div key={s.heading}>
               <h2
                 style={{
                   fontFamily: "'Cormorant Garamond',serif",
@@ -122,16 +124,20 @@ export default function Terms() {
               >
                 {s.heading}
               </h2>
-              <p
-                style={{
-                  fontFamily: "'Mulish'",
-                  color: '#5e6d67',
-                  fontSize: 16,
-                  lineHeight: 1.78,
-                }}
-              >
-                {s.body}
-              </p>
+              {s.paragraphs.map((p, j) => (
+                <p
+                  key={j}
+                  style={{
+                    fontFamily: "'Mulish'",
+                    color: '#5e6d67',
+                    fontSize: 16,
+                    lineHeight: 1.78,
+                    marginTop: j ? 14 : 0,
+                  }}
+                >
+                  {p}
+                </p>
+              ))}
             </div>
           ))}
         </div>

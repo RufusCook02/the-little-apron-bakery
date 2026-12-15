@@ -2,29 +2,24 @@ import Img from '../components/Img.jsx'
 
 const sections = [
   {
-    heading: 'When you get home',
-    body: "Keep your cake in its box until you're ready to serve — this protects the design and keeps it fresh. Store it somewhere cool and out of direct sunlight; avoid the car boot on a hot day if you can.",
+    heading: 'Packaging',
+    body: 'Our creations are packaged in a cake box and secured to a cake board usually 1 to 2 inches bigger than the cake itself. With most of our cakes, the lids of the boxes will not close due to the decorations e.g. floral arrangements, cake toppers or delicious treats piled on top. If you do wish to completely cover the cake (e.g. travelling a long distance or time with the cake) please contact us prior to pick-up so we can organise something. Fees may apply.',
   },
   {
-    heading: 'Storage',
-    body: "Buttercream cakes are best kept in the fridge if you're not serving within a few hours, especially in warm weather. Take it out 30–60 minutes before serving so the buttercream can soften slightly — it tastes best at cool room temperature, not fridge-cold.",
+    heading: 'Transporting',
+    body: "To ensure the safe travelling of our cakes, keep them on a flat sturdy surface. This can be either on the floor of the car, or in the boot if it is flat and secured. Last resort is on the passenger's lap for short travel distances. If there is a lot of room around the box of the cake, place either a towel or jumper around the base of the box to keep it from sliding around the floor. It is highly recommended to keep the air conditioning on cold whilst the cake is in transit in the car, especially on hot humid days.",
   },
   {
-    // Placeholder: confirm actual shelf life with Cushla before publishing
-    heading: 'Freshness',
-    body: 'Cakes are freshly baked and best enjoyed within 2–3 days of collection. Keep leftovers covered or boxed in the fridge, and bring back to room temperature before eating.',
+    heading: 'Storing Before Enjoying',
+    body: 'As our cakes are made of buttercream, they are best kept cool and refrigerated until the event where possible. Please do not leave your cake in any direct sunlight or heat. Cakes should be removed from the fridge 1 to 2 hours prior to consumption or just before putting on display (unless otherwise advised by us). This allows the cake to reach room temperature, which is the perfect temperature to enjoy your cake. If storing overnight in the fridge, wrap two layers of cling film around the box to keep odours from the fridge away from the cake.',
   },
   {
-    heading: 'Handling',
-    body: 'Cakes are delicate, especially with fresh flowers, piping, or toppers — carry it flat, avoid tilting, and secure it on a flat surface in the car (footwell is safer than the boot). Fresh flowers on cakes are for decoration only, not for eating — please remove them before cutting.',
+    heading: 'Floral Arrangements',
+    body: 'Cakes with floral arrangements are best eaten within 24 hours from collection as the flowers may wilt being out of water, especially if it is too hot. If you plan on collecting a cake more than a day in advance that has a floral arrangement, feel free to talk to us about arranging for the flowers to be kept in water and placed on by yourself (with guidance from us) on the day of your event.',
   },
   {
-    heading: 'Cutting',
-    body: "Use a warm, clean, sharp knife for the cleanest slices — wipe and re-warm it between cuts. Let the cake sit at room temperature for a few minutes before cutting if it's been in the fridge.",
-  },
-  {
-    heading: 'Allergens',
-    body: 'Please check with us beforehand if you have any allergies. Our cakes are made in a kitchen that also uses nuts, gluten, and dairy.',
+    heading: 'Leftovers',
+    body: 'Once the cake has been cut, leftovers should be wrapped in cling film and/or placed in an airtight container. Preferably in a cool dry place away from direct sunlight. Some cakes that have certain fillings or icing may require the cake/leftovers to be stored in the refrigerator. Cake, if stored properly, can be frozen for up to 2 months.',
   },
 ]
 
@@ -83,8 +78,10 @@ export default function CakeCare() {
               lineHeight: 1.78,
             }}
           >
-            A little guidance to keep your cake looking and tasting its best
-            from collection to cutting.
+            We love our cakes just as much as you and want to make sure they get
+            to where they need to be safely for you to enjoy. Once The Little
+            Apron hands the cake over to you (collection or delivery), liability
+            is instantly transferred to you as the customer.
           </p>
         </div>
       </section>
@@ -100,8 +97,19 @@ export default function CakeCare() {
             gap: 34,
           }}
         >
-          {sections.map((s, i) => (
-            <div key={i}>
+          <p
+            style={{
+              fontFamily: "'Mulish'",
+              color: '#3f5750',
+              fontSize: 17,
+              fontWeight: 600,
+              lineHeight: 1.6,
+            }}
+          >
+            That&apos;s why we encourage the following cake care tips:
+          </p>
+          {sections.map((s) => (
+            <div key={s.heading}>
               <h2
                 style={{
                   fontFamily: "'Cormorant Garamond',serif",
