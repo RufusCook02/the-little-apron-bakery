@@ -28,7 +28,7 @@ export const ROUTES = [
     key: 'home',
     label: 'Home',
     path: '/',
-    title: 'The Little Apron — Handmade Cakes, Hamilton NZ',
+    title: 'The Little Apron | Handmade Cakes, Hamilton NZ',
     description:
       'Handmade custom cakes, cupcakes and hands-on decorating workshops from The Little Apron in Hamilton, Waikato. Order your celebration cake today.',
   },
@@ -36,7 +36,7 @@ export const ROUTES = [
     key: 'our-story',
     label: 'Our Story',
     path: '/our-story',
-    title: 'Our Story — The Little Apron',
+    title: 'Our Story | The Little Apron',
     description:
       'How Cushla went from a first stand mixer to baking custom cakes full time in Hamilton. The story behind The Little Apron, in her own words.',
   },
@@ -44,7 +44,7 @@ export const ROUTES = [
     key: 'sweet-stuff',
     label: 'Sweet Stuff',
     path: '/sweet-stuff',
-    title: 'Custom Cakes, Cupcakes & More — The Little Apron',
+    title: 'Custom Cakes, Cupcakes & More | The Little Apron',
     description:
       'Everything The Little Apron makes: signature celebration cakes, cupcakes by the box, and custom cakes designed around your celebration. Hamilton, Waikato.',
   },
@@ -53,7 +53,7 @@ export const ROUTES = [
     label: 'Signature Cakes',
     parent: 'sweet-stuff',
     path: '/signature',
-    title: 'Signature Cakes & Pricing — The Little Apron',
+    title: 'Signature Cakes & Pricing | The Little Apron',
     description:
       'Nine signature cake designs with sizes and pricing — floral, drip, vintage bow, hearts and buttercream, canvas and more. Handmade in Hamilton, NZ.',
   },
@@ -62,7 +62,7 @@ export const ROUTES = [
     label: 'Cupcakes',
     parent: 'sweet-stuff',
     path: '/cupcakes',
-    title: 'Cupcakes by the Box — The Little Apron',
+    title: 'Cupcakes by the Box | The Little Apron',
     description:
       'Handmade cupcakes in boxes of 6, 12 or 24, with optional fillings. Perfect for birthdays, work shouts and celebrations in Hamilton, Waikato.',
   },
@@ -71,7 +71,7 @@ export const ROUTES = [
     label: 'Workshops',
     parent: 'sweet-stuff',
     path: '/workshops',
-    title: 'Cake Decorating Workshops — The Little Apron',
+    title: 'Cake Decorating Workshops | The Little Apron',
     description:
       'Beginner-friendly, hands-on cake decorating workshops in Hamilton, NZ. Learn to layer, fill and finish a cake you take home. Register your interest.',
   },
@@ -82,7 +82,7 @@ export const ROUTES = [
     // rather than the subject matter.
     parent: 'our-story',
     path: '/gallery',
-    title: 'Cake Gallery — The Little Apron',
+    title: 'Cake Gallery | The Little Apron',
     description:
       'A look through cakes, cupcakes and celebration bakes from The Little Apron in Hamilton, Waikato. Browse the gallery for inspiration, then order yours.',
   },
@@ -90,7 +90,7 @@ export const ROUTES = [
     key: 'order',
     label: 'Order',
     path: '/order',
-    title: 'Order a Custom Cake — The Little Apron',
+    title: 'Order a Custom Cake | The Little Apron',
     description:
       'Tell us about your cake — date, size, flavours and inspiration photos — and Cushla will come back to you with a quote. Hamilton, Waikato.',
   },
@@ -98,7 +98,7 @@ export const ROUTES = [
     key: 'contact',
     label: 'Contact',
     path: '/contact',
-    title: 'Contact — The Little Apron',
+    title: 'Contact | The Little Apron',
     description:
       'Get in touch with The Little Apron in Hamilton, Waikato. Send a message, phone 027 347 0648, or email hello@thelittleapron.co.nz.',
   },
@@ -107,7 +107,7 @@ export const ROUTES = [
     label: 'Blog',
     parent: 'our-story',
     path: '/blog',
-    title: 'Stories from the Kitchen — The Little Apron',
+    title: 'Stories from the Kitchen | The Little Apron',
     description:
       'Notes, bakes and behind-the-scenes from The Little Apron kitchen in Hamilton, New Zealand.',
   },
@@ -115,7 +115,7 @@ export const ROUTES = [
     key: 'faqs',
     label: 'FAQs',
     path: '/faqs',
-    title: 'Frequently Asked Questions — The Little Apron',
+    title: 'Frequently Asked Questions | The Little Apron',
     description:
       'Lead times, flavours, collection, allergens and how ordering works — the questions we are asked most about custom cakes at The Little Apron.',
   },
@@ -123,17 +123,17 @@ export const ROUTES = [
     key: 'terms',
     label: 'Terms & Conditions',
     path: '/terms',
-    title: 'Terms & Conditions — The Little Apron',
+    title: 'Terms & Conditions | The Little Apron',
     description:
-      'Ordering, deposits, lead times, changes and cancellations, collection, and allergen information for cakes from The Little Apron.',
+      'Payment, collection and delivery, cancellation and refund policies for orders from The Little Apron in Hamilton, NZ.',
   },
   {
     key: 'cake-care',
     label: 'Cake Care',
     path: '/cake-care',
-    title: 'Cake Care — The Little Apron',
+    title: 'Cake Care | The Little Apron',
     description:
-      'How to store, handle, cut and serve your cake so it tastes as good at the table as it did leaving our kitchen.',
+      'How to transport, store and serve your buttercream cake, plus caring for florals and leftovers, from The Little Apron.',
   },
 ]
 
@@ -142,7 +142,7 @@ export const ROUTES = [
 export const NOT_FOUND = {
   key: 'not-found',
   path: '/404',
-  title: 'Page not found — The Little Apron',
+  title: 'Page not found | The Little Apron',
   description: 'That page has moved or never existed.',
   noindex: true,
 }

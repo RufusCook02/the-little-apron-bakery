@@ -145,37 +145,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MARQUEE */}
+      {/* MARQUEE: six identical copies, scrolled one copy-width per loop (the
+          mechanics are .la-marquee in index.css). Six keeps the strip full on
+          viewports up to ~4400px wide. Only the first copy is read out.
+          `--marquee-copies` must match the array length. */}
       <div
+        className="la-marquee"
         style={{
           background: '#4f6f66',
           color: '#cfe9d8',
-          overflow: 'hidden',
           padding: '14px 0',
-          whiteSpace: 'nowrap',
         }}
       >
         <div
+          className="la-marquee-track"
           style={{
-            display: 'inline-flex',
-            gap: 42,
+            '--marquee-copies': 6,
             fontFamily: "'Cormorant Garamond',serif",
             fontStyle: 'italic',
             fontSize: 22,
             letterSpacing: '.06em',
-            animation: 'laMarquee 22s linear infinite',
           }}
         >
-          <span>
-            Freshly baked&nbsp;·&nbsp;Handmade with love&nbsp;·&nbsp;Custom
-            cakes&nbsp;·&nbsp;Cupcakes&nbsp;·&nbsp;Workshops&nbsp;·&nbsp;Hamilton
-            NZ&nbsp;·
-          </span>
-          <span>
-            Freshly baked&nbsp;·&nbsp;Handmade with love&nbsp;·&nbsp;Custom
-            cakes&nbsp;·&nbsp;Cupcakes&nbsp;·&nbsp;Workshops&nbsp;·&nbsp;Hamilton
-            NZ&nbsp;·&nbsp;
-          </span>
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} aria-hidden={i > 0 ? 'true' : undefined}>
+              Freshly baked&nbsp;·&nbsp;Handmade with love&nbsp;·&nbsp;Custom
+              cakes&nbsp;·&nbsp;Cupcakes&nbsp;·&nbsp;Workshops&nbsp;·&nbsp;Hamilton
+              NZ&nbsp;·
+            </span>
+          ))}
         </div>
       </div>
 

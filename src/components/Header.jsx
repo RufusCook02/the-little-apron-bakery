@@ -1,5 +1,72 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Img from './Img.jsx'
+
+// A desktop nav dropdown. CSS opens it on hover or keyboard focus (see .la-drop
+// in index.css); this only closes it when CSS alone would keep it open. After a
+// mouse click on one of its links the pointer is still over the menu, so hover
+// holds it open on the page you just navigated to; Escape is the keyboard's way
+// to close it. Both set `dismissed` until the pointer crosses the menu's edge
+// or focus leaves it. Inside the open mobile drawer the submenu is always
+// shown, so the handlers stand aside there.
+function NavDrop({ href, label, items }) {
+  const [dismissed, setDismissed] = useState(false)
+  const inDrawer = (el) => Boolean(el.closest('.la-open'))
+
+  return (
+    <div
+      className={`la-drop${dismissed ? ' la-drop-dismissed' : ''}`}
+      onClick={(e) => {
+        // detail is 0 for a click made with Enter, so keyboard users keep the
+        // menu (and focus) where they are.
+        if (e.detail > 0 && e.target.closest('a') && !inDrawer(e.currentTarget))
+          setDismissed(true)
+      }}
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || inDrawer(e.currentTarget)) return
+        setDismissed(true)
+        // Focus on a link that is about to be hidden would be lost to <body>.
+        const trigger = e.currentTarget.querySelector('.la-drop-trigger')
+        if (trigger !== document.activeElement) trigger.focus()
+      }}
+      onPointerEnter={() => setDismissed(false)}
+      onPointerLeave={() => setDismissed(false)}
+      onBlur={(e) => {
+        // Only a move to another element (Tab out). A null relatedTarget is
+        // also what the browser sends when it drops focus from the clicked
+        // link because the dismissed menu just hid it; clearing on that would
+        // reopen the menu under the pointer.
+        const to = e.relatedTarget
+        if (to && !e.currentTarget.contains(to)) setDismissed(false)
+      }}
+    >
+      <a href={href} className="nav-link la-drop-trigger">
+        {label}
+        <svg
+          className="la-drop-caret"
+          width="10"
+          height="10"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </a>
+      <div className="la-drop-menu">
+        <div className="la-drop-panel">
+          {items.map(([itemHref, itemLabel]) => (
+            <a key={itemHref} href={itemHref} className="nav-link">
+              {itemLabel}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Header({ menuOpen, setMenuOpen }) {
   const navRef = useRef(null)
@@ -125,66 +192,24 @@ export default function Header({ menuOpen, setMenuOpen }) {
             whiteSpace: 'nowrap',
           }}
         >
-          <div className="la-drop">
-            <a href="/our-story" className="nav-link la-drop-trigger">
-              Our Story
-              <svg
-                className="la-drop-caret"
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </a>
-            <div className="la-drop-menu">
-              <div className="la-drop-panel">
-                <a href="/gallery" className="nav-link">
-                  Gallery
-                </a>
-                <a href="/blog" className="nav-link">
-                  Blog
-                </a>
-              </div>
-            </div>
-          </div>
+          <NavDrop
+            href="/our-story"
+            label="Our Story"
+            items={[
+              ['/gallery', 'Gallery'],
+              ['/blog', 'Blog'],
+            ]}
+          />
           <span className="la-div" />
-          <div className="la-drop">
-            <a href="/sweet-stuff" className="nav-link la-drop-trigger">
-              Sweet Stuff
-              <svg
-                className="la-drop-caret"
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </a>
-            <div className="la-drop-menu">
-              <div className="la-drop-panel">
-                <a href="/signature" className="nav-link">
-                  Signature Cakes
-                </a>
-                <a href="/order" className="nav-link">
-                  Custom Cakes
-                </a>
-                <a href="/cupcakes" className="nav-link">
-                  Cupcakes
-                </a>
-              </div>
-            </div>
-          </div>
+          <NavDrop
+            href="/sweet-stuff"
+            label="Sweet Stuff"
+            items={[
+              ['/signature', 'Signature Cakes'],
+              ['/order', 'Custom Cakes'],
+              ['/cupcakes', 'Cupcakes'],
+            ]}
+          />
           <span className="la-div" />
           <a href="/workshops" className="nav-link">
             Workshops
