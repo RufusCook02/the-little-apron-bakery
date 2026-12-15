@@ -59,6 +59,206 @@
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
   },
+  "/assets/cupcakes/blue.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/cupcakes/flowers.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/cupcakes/img-0169.jpg": {
+    "w": 1032,
+    "h": 1800,
+    "widths": [200, 400, 800, 1032]
+  },
+  "/assets/cupcakes/img-1242.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/cupcakes/img-2235.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/3559d8a5-white.jpg": {
+    "w": 750,
+    "h": 1334,
+    "widths": [200, 400, 750]
+  },
+  "/assets/gallery/3559d8a5.jpg": {
+    "w": 750,
+    "h": 1334,
+    "widths": [200, 400, 750]
+  },
+  "/assets/gallery/fb-363832501.jpg": {
+    "w": 1440,
+    "h": 1514,
+    "widths": [200, 400, 800, 1200, 1440]
+  },
+  "/assets/gallery/img-0663.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1121.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1218.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1552.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1732.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1734-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1782-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-1784.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2124-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2125.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2439.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2465.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2473.jpg": {
+    "w": 967,
+    "h": 1800,
+    "widths": [200, 400, 800, 967]
+  },
+  "/assets/gallery/img-2552.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2605-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2616-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2796-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2807-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-3196.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-3213-white.jpg": {
+    "w": 1125,
+    "h": 1749,
+    "widths": [200, 400, 800, 1125]
+  },
+  "/assets/gallery/img-3490-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-3490.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-3496-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-3789.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-5312-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-5697-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-5701-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-6883-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-7636-white.jpg": {
+    "w": 1800,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1600]
+  },
+  "/assets/gallery/img-8462-white.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/photoroom-20260527-180800-white.jpg": {
+    "w": 1800,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1600]
+  },
+  "/assets/gallery/vintage-heart.jpg": {
+    "w": 1615,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1600]
+  },
   "/assets/icons/cake.png": {
     "w": 398,
     "h": 395,
@@ -93,6 +293,51 @@
     "w": 703,
     "h": 198,
     "widths": [200, 400, 703]
+  },
+  "/assets/signature/canvas.jpg": {
+    "w": 960,
+    "h": 1280,
+    "widths": [200, 400, 800, 960]
+  },
+  "/assets/signature/drip.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/floral.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/heart-buttercream.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/mini-me.jpg": {
+    "w": 686,
+    "h": 768,
+    "widths": [200, 400, 686]
+  },
+  "/assets/signature/unicorn.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/vintage-bow.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/vintage.jpg": {
+    "w": 1350,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/willy-wonka.jpg": {
+    "w": 1125,
+    "h": 1147,
+    "widths": [200, 400, 800, 1125]
   },
   "/assets/story/cushs-creations.jpg": {
     "w": 1125,
