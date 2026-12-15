@@ -5,6 +5,42 @@ import Img from '../components/Img.jsx'
 const MAX_FILES = 5
 const MAX_TOTAL_BYTES = 4 * 1024 * 1024 // ~4MB combined, leaving headroom under Vercel's 4.5MB request limit
 
+// The id the "Enquire now" step links to. A same-page #anchor, so
+// src/lib/navigation.js leaves it to the browser's native (smooth, unless the
+// visitor prefers reduced motion) scroll.
+const FORM_ID = 'enquire'
+
+const STEPS = [
+  {
+    title: 'Enquire',
+    body: 'Tell us about your occasion, design ideas and inspiration. We aim to respond within 2 working days.',
+    enquireLink: true,
+  },
+  {
+    title: "We'll be in touch",
+    body: 'Once we have confirmed our availability, we will design your cake or treats with you and confirm a quote.',
+  },
+  {
+    title: 'Confirm your order',
+    body: 'Secure your date with a 50% deposit. Once confirmed, leave the rest to us.',
+  },
+  {
+    title: 'Collect your order',
+    body: 'Collect your order from our home based cake studio in Fairview Downs, Hamilton on your chosen date.',
+  },
+]
+
+const STEP_CIRCLE = 56
+
+const eyebrowStyle = {
+  fontFamily: "'Mulish'",
+  textTransform: 'uppercase',
+  letterSpacing: '.22em',
+  fontSize: 'var(--fs-eyebrow)',
+  fontWeight: 700,
+  color: '#6f9486',
+}
+
 export default function Order({
   orderOpen,
   setOrderOpen,
@@ -109,8 +145,214 @@ export default function Order({
         </div>
       </section>
 
-      <section style={{ background: '#fff', padding: '50px 0 60px' }}>
+      {/* HOW TO ORDER */}
+      <section style={{ background: '#f6fbf3', padding: '14px 0 68px' }}>
+        <div
+          style={{
+            maxWidth: 1100,
+            margin: '0 auto',
+            padding: '0 28px',
+            textAlign: 'center',
+          }}
+        >
+          <span style={eyebrowStyle}>Simple &amp; straightforward</span>
+          <div
+            aria-hidden="true"
+            style={{
+              width: 44,
+              height: 1,
+              background: '#9dbcae',
+              margin: '16px auto 0',
+            }}
+          />
+          <h2
+            style={{
+              fontFamily: "'Cormorant Garamond',serif",
+              fontWeight: 600,
+              color: '#3f5750',
+              fontSize: 'var(--fs-h2)',
+              lineHeight: 1.1,
+              margin: '14px 0 6px',
+            }}
+          >
+            How to order
+          </h2>
+          <p
+            style={{
+              fontFamily: "'Cormorant Garamond',serif",
+              fontStyle: 'italic',
+              color: '#6f9486',
+              fontSize: 22,
+              lineHeight: 1.4,
+            }}
+          >
+            It's a piece of cake.
+          </p>
+
+          <div style={{ position: 'relative', marginTop: 44 }}>
+            {/* The dashed line joining the four circles, from the first
+                column's centre to the last's. It only makes sense while the
+                steps sit in one row, which they stop doing at the 900px
+                breakpoint (the g3 class below). Its border width is a CSS
+                switch for that same breakpoint with no media query: positive
+                above 900px, clamped to 1px; zero or negative at and below it,
+                clamped to 0. Media queries and 100vw both measure the viewport
+                including its scrollbar, so the two flip at the same width. */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: STEP_CIRCLE / 2,
+                left: '12.5%',
+                right: '12.5%',
+                borderTop:
+                  'clamp(0px, (100vw - 900px) * 1000, 1px) dashed #9dbcae',
+              }}
+            />
+            <ol
+              className="g3"
+              style={{
+                position: 'relative',
+                listStyle: 'none',
+                margin: 0,
+                padding: 0,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(4, 1fr)',
+                gap: '40px 0',
+              }}
+            >
+              {STEPS.map((step, i) => (
+                <li
+                  key={step.title}
+                  style={{
+                    padding: '0 16px',
+                    maxWidth: 440,
+                    width: '100%',
+                    margin: '0 auto',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: STEP_CIRCLE,
+                      height: STEP_CIRCLE,
+                      borderRadius: '50%',
+                      border: '1.5px solid #9dbcae',
+                      background: '#fff',
+                      color: '#4f6f66',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      margin: '0 auto 18px',
+                      // Mulish, not Cormorant: Cormorant's old-style "1"
+                      // reads as a small-cap "I".
+                      fontFamily: "'Mulish'",
+                      fontWeight: 700,
+                      fontSize: 17,
+                      lineHeight: 1,
+                    }}
+                  >
+                    {i + 1}
+                  </div>
+                  <h3
+                    style={{
+                      fontFamily: "'Cormorant Garamond',serif",
+                      fontWeight: 600,
+                      color: '#3f5750',
+                      fontSize: 'var(--fs-h4)',
+                      lineHeight: 1.2,
+                      marginBottom: 10,
+                    }}
+                  >
+                    {step.title}
+                  </h3>
+                  <p
+                    style={{
+                      fontFamily: "'Mulish'",
+                      color: '#5e6d67',
+                      fontSize: 15.5,
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {step.body}
+                  </p>
+                  {step.enquireLink && (
+                    <a
+                      href={`#${FORM_ID}`}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        minHeight: 'var(--tap)',
+                        marginTop: 4,
+                        fontFamily: "'Mulish'",
+                        textTransform: 'uppercase',
+                        letterSpacing: '.16em',
+                        fontSize: 12.5,
+                        fontWeight: 700,
+                        color: '#4f6f66',
+                        textDecoration: 'underline',
+                        textUnderlineOffset: 5,
+                      }}
+                    >
+                      Enquire now
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p
+            style={{
+              fontFamily: "'Mulish'",
+              color: '#5e6d67',
+              fontSize: 15.5,
+              lineHeight: 1.7,
+              marginTop: 40,
+            }}
+          >
+            If you have any questions, please{' '}
+            <a
+              href="/contact"
+              style={{
+                color: '#4f6f66',
+                fontWeight: 600,
+                textDecoration: 'underline',
+              }}
+            >
+              get in touch
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section
+        id={FORM_ID}
+        style={{
+          background: '#fff',
+          padding: '56px 0 60px',
+          // Clears the sticky header when "Enquire now" jumps here.
+          scrollMarginTop: 76,
+        }}
+      >
         <div style={{ maxWidth: 720, margin: '0 auto', padding: '0 28px' }}>
+          {!orderSent && (
+            <div style={{ textAlign: 'center', marginBottom: 30 }}>
+              <span style={eyebrowStyle}>Let's start designing</span>
+              <h2
+                style={{
+                  fontFamily: "'Cormorant Garamond',serif",
+                  fontWeight: 600,
+                  color: '#3f5750',
+                  fontSize: 'var(--fs-h2)',
+                  lineHeight: 1.1,
+                  marginTop: 12,
+                }}
+              >
+                Share your custom cake vision
+              </h2>
+            </div>
+          )}
           {orderSent ? (
             <div
               style={{
@@ -163,7 +405,7 @@ export default function Order({
                 padding: '38px 38px 40px',
               }}
             >
-              <h2
+              <h3
                 style={{
                   fontFamily: "'Cormorant Garamond',serif",
                   fontWeight: 600,
@@ -173,7 +415,7 @@ export default function Order({
                 }}
               >
                 The essentials
-              </h2>
+              </h3>
               <input type="hidden" name="ts" ref={tsRef} defaultValue="" />
               <input
                 type="text"
@@ -408,7 +650,7 @@ export default function Order({
 
               {orderOpen && (
                 <>
-                  <h2
+                  <h3
                     style={{
                       fontFamily: "'Cormorant Garamond',serif",
                       fontWeight: 600,
@@ -418,7 +660,7 @@ export default function Order({
                     }}
                   >
                     A few more details
-                  </h2>
+                  </h3>
                   <div
                     className="g2"
                     style={{
