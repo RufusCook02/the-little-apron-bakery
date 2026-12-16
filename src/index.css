@@ -946,6 +946,157 @@ textarea:focus {
   color: #fff;
 }
 
+/* ── Blog: /blog cards and each /blog/<slug> post ──
+   The cards on src/pages/Blog.jsx, the post page src/pages/BlogPost.jsx and
+   the plain h2/h3/p/ul bodies in src/data/blog-posts.jsx, which carry no
+   inline styles of their own. The post column is measured in ch at the body
+   size, so a line holds roughly 65-75 characters on a wide screen. The
+   breadcrumb reuses .la-breadcrumb from the signature cake block. */
+
+.la-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.la-post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f6fbf3;
+  border: 1px solid rgba(79, 111, 102, 0.12);
+}
+/* The whole card is clickable through the title link's overlay, while the
+   link's accessible name stays just the post title. */
+.la-post-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.la-post-card-more {
+  font-family: 'Mulish', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4f6f66;
+  border-bottom: 2px solid #b9e5ca;
+  padding-bottom: 3px;
+}
+
+.la-post {
+  font-family: 'Mulish', sans-serif;
+  font-size: 17px;
+  max-width: calc(64ch + 56px);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.la-post-eyebrow {
+  display: block;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6f9486;
+}
+.la-post-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: var(--fs-h2);
+  line-height: 1.1;
+  color: #3f5750;
+  margin: 10px 0 26px;
+}
+.la-post-hero {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 22px;
+  margin-bottom: 34px;
+}
+.la-post-body {
+  color: #52635c;
+  line-height: 1.8;
+}
+.la-post-body p {
+  margin-bottom: 18px;
+}
+.la-post-body h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.15;
+  color: #3f5750;
+  margin: 44px 0 12px;
+}
+.la-post-body h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+  color: #3f5750;
+  margin: 28px 0 8px;
+}
+.la-post-body ul {
+  padding-left: 1.25em;
+  margin-bottom: 20px;
+}
+.la-post-body li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.la-post-body li::marker {
+  color: #7fa99a;
+}
+.la-post-body strong {
+  color: #3f5750;
+}
+.la-post-body a {
+  color: #4f6f66;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* A footnote on a list item, e.g. the catered-venue tip in the cake cutting
+   post. */
+.la-post-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-style: italic;
+  color: #6a7872;
+}
+.la-post-signoff {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: var(--fs-h4);
+  line-height: 1.4;
+  color: #3f5750;
+  margin-top: 28px;
+}
+.la-post-back {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(79, 111, 102, 0.14);
+}
+
+@media (max-width: 900px) {
+  .la-post-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 480px) {
+  .la-post {
+    padding: 0 24px;
+  }
+  .la-post-hero {
+    aspect-ratio: 4 / 3;
+  }
+}
+
 /* ── Footer ── */
 .la-footer {
   background: #3f5750;

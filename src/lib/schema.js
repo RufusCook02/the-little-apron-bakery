@@ -15,6 +15,7 @@ import {
 import { SOCIALS } from '../data/socials.js'
 import { sig, SIG_BY_SLUG } from '../data/cakes.js'
 import { faqs } from '../data/faqs.jsx'
+import { POST_BY_SLUG } from '../data/blog.js'
 
 const abs = (path) => `${SITE.origin}${path}`
 const ORG_ID = `${SITE.origin}/#organization`
@@ -122,6 +123,32 @@ function faqPage() {
   }
 }
 
+// One BlogPosting per post page. Deliberately no datePublished/dateModified:
+// the posts have no published date, and a build date or a guessed one would be
+// a false claim. Neither schema.org nor Google's Article guidelines require any
+// property (dates are only "recommended"), so the type stays valid without
+// them; if Cushla ever gives dates, add them to src/data/blog.js and here.
+// Author is Cushla only where the post is signed by her; otherwise the
+// business, which publishes it either way.
+function blogPosting(route) {
+  const post = POST_BY_SLUG[route.post]
+  const url = abs(route.path)
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    image: abs(post.img),
+    inLanguage: 'en-NZ',
+    author: post.author
+      ? { '@type': 'Person', name: post.author }
+      : { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+  }
+}
+
 // Returns the JSON-LD graph for a route, or null if there's nothing to emit.
 export function schemaFor(route) {
   const graph = [organization(), website()]
@@ -131,6 +158,7 @@ export function schemaFor(route) {
 
   if (route.key === 'signature') graph.push(...sig.map(cakeProduct))
   if (route.cake) graph.push(cakeProduct(SIG_BY_SLUG[route.cake]))
+  if (route.post) graph.push(blogPosting(route))
   if (route.key === 'faqs') graph.push(faqPage())
 
   return { '@context': 'https://schema.org', '@graph': graph }
