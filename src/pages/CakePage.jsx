@@ -81,8 +81,8 @@ const DETAILS = [
   },
 ]
 
-// Both #anchors are added to /cupcakes separately. Until they exist the links
-// simply land at the top of that page.
+// Both land on sections of /cupcakes: #themed (themed boxes) and #boxes (the
+// basic boxes).
 const PAIRINGS = [
   {
     title: 'Themed cupcakes',

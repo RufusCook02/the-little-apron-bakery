@@ -142,7 +142,7 @@ export default function Contact({
                   gap: 16,
                 }}
               >
-                <input type="hidden" name="ts" ref={tsRef} defaultValue="" />
+                <input type="hidden" name="ts" ref={tsRef} />
                 <input
                   type="text"
                   name="website"

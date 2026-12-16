@@ -27,8 +27,8 @@ function todayLocal() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-// The enquiry form on every signature cake page, built to be reused (the
-// cupcake order form is next). Submission goes through App.jsx's shared
+// The enquiry form on every signature cake page, and in the cupcake order
+// pop-up on /cupcakes. Submission goes through App.jsx's shared
 // handleSubmit like every other form on the site, so this component holds no
 // form state of its own.
 //
@@ -72,8 +72,7 @@ export default function CakeEnquiryForm({
   // The mount timestamp behind the API's "too fast to be human" check. The
   // hidden input deliberately has no value/defaultValue prop: React would
   // re-apply defaultValue="" on every re-render (a hidden input's value *is*
-  // its default value) and wipe this, which is what quietly disables the bot
-  // check on the older forms after their first re-render.
+  // its default value) and wipe this, which quietly disables the bot check.
   useEffect(() => {
     if (tsRef.current) tsRef.current.value = String(Date.now())
     if (dateRef.current) dateRef.current.min = todayLocal()

@@ -18,6 +18,23 @@ function fileToBase64(file) {
   })
 }
 
+// Scroll an #anchor target to where it will sit once the page has settled.
+// A new page arrives mid-way through the .la-page fade, which translates it
+// down a few pixels; scrollIntoView() measures that moving position, so the
+// target used to land tucked a little under the sticky header. Undo the
+// page's current translate, and honour the target's own scroll-margin-top as
+// scrollIntoView would. No `behavior` key: the CSS scroll-behavior decides,
+// which the prefers-reduced-motion block already sets.
+function scrollToAnchor(target) {
+  const page = target.closest('.la-page')
+  const transform = page ? getComputedStyle(page).transform : 'none'
+  const shift = transform === 'none' ? 0 : new DOMMatrix(transform).m42
+  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  const top =
+    window.scrollY + target.getBoundingClientRect().top - shift - margin
+  window.scrollTo(0, Math.max(0, top))
+}
+
 // `initialPath` is passed in by both entry points — src/main.jsx on the client
 // and src/entry-server.jsx during the prerender — so the first render is
 // identical on both sides by construction, with no `typeof window` branch.
@@ -70,7 +87,7 @@ export default function App({ initialPath = '/' }) {
 
     const raf = requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        if (target) target.scrollIntoView()
+        if (target) scrollToAnchor(target)
         else window.scrollTo(0, 0)
       })
     })
