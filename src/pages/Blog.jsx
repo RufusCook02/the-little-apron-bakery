@@ -1,26 +1,7 @@
 import { SOCIALS, externalLinkProps } from '../data/socials'
+import { posts } from '../data/blog.js'
+import { ROUTE_BY_KEY, postRouteKey } from '../data/routes.js'
 import Img from '../components/Img.jsx'
-
-const posts = [
-  {
-    img: '/assets/cakes/vintage-bow.jpg',
-    category: 'Decorating tips',
-    title: 'How to get smooth buttercream every time',
-    blurb: 'The little tricks that take your home cakes from lumpy to lovely.',
-  },
-  {
-    img: '/assets/cakes/floral.jpg',
-    category: 'Behind the scenes',
-    title: 'A week in The Little Apron kitchen',
-    blurb: 'From flour to florals — what really goes into a weekend of cakes.',
-  },
-  {
-    img: '/assets/cakes/baby-gold.jpg',
-    category: 'Planning',
-    title: 'How to choose the right cake size',
-    blurb: 'Serving 8 or 80? A simple guide to picking the perfect size.',
-  },
-]
 
 export default function Blog() {
   return (
@@ -77,75 +58,29 @@ export default function Blog() {
               lineHeight: 1.78,
             }}
           >
-            Recipes, decorating tips and little behind-the-scenes moments. Our
-            first posts are baking — check back soon!
+            Recipes, decorating tips and little behind-the-scenes moments from
+            The Little Apron kitchen.
           </p>
         </div>
       </section>
 
       <section style={{ background: '#fff', padding: '60px 0 90px' }}>
         <div style={{ maxWidth: 1140, margin: '0 auto', padding: '0 28px' }}>
-          <div
-            className="g3"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(3,1fr)',
-              gap: 26,
-            }}
-          >
-            {posts.map((post, i) => (
-              <div
-                key={i}
-                style={{
-                  borderRadius: 20,
-                  overflow: 'hidden',
-                  background: '#f6fbf3',
-                  border: '1px solid rgba(79,111,102,.12)',
-                }}
-              >
-                <div style={{ position: 'relative' }}>
-                  <Img
-                    src={post.img}
-                    sizes="(max-width: 900px) 92vw, 350px"
-                    alt=""
-                    style={{
-                      width: '100%',
-                      aspectRatio: '4/3',
-                      objectFit: 'cover',
-                    }}
-                  />
-                  <span
-                    style={{
-                      position: 'absolute',
-                      top: 14,
-                      left: 14,
-                      background: '#fff',
-                      color: '#4f6f66',
-                      fontFamily: "'Mulish'",
-                      fontWeight: 700,
-                      fontSize: 11,
-                      letterSpacing: '.1em',
-                      textTransform: 'uppercase',
-                      padding: '6px 12px',
-                      borderRadius: 999,
-                    }}
-                  >
-                    Coming soon
-                  </span>
-                </div>
+          <div className="la-post-grid">
+            {posts.map((post) => (
+              <article key={post.slug} className="la-post-card card-hover-sm">
+                <Img
+                  src={post.img}
+                  alt=""
+                  sizes="(max-width: 900px) min(520px, calc(100vw - 56px)), 350px"
+                  style={{
+                    width: '100%',
+                    aspectRatio: '4/3',
+                    objectFit: 'cover',
+                    objectPosition: post.imgPosition,
+                  }}
+                />
                 <div style={{ padding: '24px 24px 28px' }}>
-                  <div
-                    style={{
-                      fontFamily: "'Mulish'",
-                      fontSize: 12,
-                      letterSpacing: '.1em',
-                      textTransform: 'uppercase',
-                      color: '#9ec2b3',
-                      marginBottom: 8,
-                    }}
-                  >
-                    {post.category}
-                  </div>
                   <h2
                     style={{
                       fontFamily: "'Cormorant Garamond',serif",
@@ -153,10 +88,15 @@ export default function Blog() {
                       color: '#3f5750',
                       fontSize: 'var(--fs-h4)',
                       lineHeight: 1.2,
-                      marginBottom: 8,
+                      marginBottom: 10,
                     }}
                   >
-                    {post.title}
+                    <a
+                      href={ROUTE_BY_KEY[postRouteKey(post.slug)].path}
+                      className="la-post-card-link"
+                    >
+                      {post.title}
+                    </a>
                   </h2>
                   <p
                     style={{
@@ -164,12 +104,19 @@ export default function Blog() {
                       color: '#6a7872',
                       fontSize: 15,
                       lineHeight: 1.65,
+                      marginBottom: 18,
                     }}
                   >
-                    {post.blurb}
+                    {post.excerpt}
                   </p>
+                  {/* The title link already covers the whole card and names
+                      it; this is only the visual cue, so it stays out of the
+                      accessibility tree rather than repeating the link. */}
+                  <span className="la-post-card-more" aria-hidden="true">
+                    Read the post
+                  </span>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 50 }}>
@@ -181,7 +128,7 @@ export default function Blog() {
                 marginBottom: 20,
               }}
             >
-              Want the latest from the kitchen in the meantime?
+              Want the latest from the kitchen?
             </p>
             <a
               href={SOCIALS.instagram.url}

@@ -14,12 +14,14 @@ import Gallery from './Gallery.jsx'
 import Order from './Order.jsx'
 import Contact from './Contact.jsx'
 import Blog from './Blog.jsx'
+import BlogPost from './BlogPost.jsx'
 import Faqs from './Faqs.jsx'
 import Terms from './Terms.jsx'
 import CakeCare from './CakeCare.jsx'
 import NotFound from './NotFound.jsx'
 import { sig } from '../data/cakes.js'
-import { cakeRouteKey } from '../data/routes.js'
+import { posts } from '../data/blog.js'
+import { cakeRouteKey, postRouteKey } from '../data/routes.js'
 
 export const PAGES = {
   home: Home,
@@ -35,6 +37,8 @@ export const PAGES = {
   order: Order,
   contact: Contact,
   blog: Blog,
+  // Likewise one component for every blog post: 'blog-meet-our-baker', etc.
+  ...Object.fromEntries(posts.map((p) => [postRouteKey(p.slug), BlogPost])),
   faqs: Faqs,
   terms: Terms,
   'cake-care': CakeCare,

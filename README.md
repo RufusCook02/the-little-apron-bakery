@@ -20,9 +20,10 @@ grows.
 
 ## Features
 
-- **22 pages** — home, our story, sweet stuff, signature cakes, cupcakes,
+- **25 pages** — home, our story, sweet stuff, signature cakes, cupcakes,
   workshops, gallery, order, contact, blog, FAQs, cake care, terms, plus a page
   for each of the nine signature cakes (`/signature/blank-canvas` and so on)
+  and each of the three blog posts (`/blog/meet-our-baker` and so on)
 - **Responsive layout** built mobile-first and reviewed at 390 / 820 / 1440px,
   with a shared type scale, a keyboard-accessible mobile drawer, 44px tap
   targets and no horizontal scroll on any route
@@ -41,8 +42,10 @@ grows.
   structured data all read it, so pricing and designs are updated in one place
 - **Responsive images** — AVIF and WebP served at the size they actually
   render, cutting the home page's image payload by roughly 93%
-- The blog page is scaffolded with placeholder posts marked "coming soon" —
-  no live posts yet
+- **Blog** driven the same way from `src/data/blog.js` (titles, excerpts,
+  photos) and `src/data/blog-posts.jsx` (the post bodies): the `/blog` cards,
+  each post's page, its breadcrumb and its `BlogPosting` data all come from
+  there
 
 ## Tech stack
 
@@ -91,8 +94,10 @@ src/
   entry-server.jsx  Prerender entry (build-time only)
   components/   Header, Footer, Img, WaveDivider, ImageSlider, Accordion,
                 CakeEnquiryForm
-  data/         routes.js (paths + per-page metadata), cakes, gallery, socials
-  lib/          head.js (metadata), navigation.js (link interception)
+  data/         routes.js (paths + per-page metadata), cakes, blog posts,
+                gallery, FAQs, socials
+  lib/          head.js (metadata), schema.js (JSON-LD), navigation.js
+                (link interception)
   pages/        One component per route, plus registry.js
 ```
 

@@ -133,6 +133,42 @@ export default function CakeCare() {
               </p>
             </div>
           ))}
+          <div
+            style={{
+              background: '#f6fbf3',
+              border: '1px solid rgba(79,111,102,.12)',
+              borderRadius: 20,
+              padding: '28px 28px 30px',
+              marginTop: 6,
+            }}
+          >
+            <h2
+              style={{
+                fontFamily: "'Cormorant Garamond',serif",
+                fontWeight: 600,
+                color: '#3f5750',
+                fontSize: 'var(--fs-h4)',
+                marginBottom: 10,
+              }}
+            >
+              Not sure how to cut your cake?
+            </h2>
+            <p
+              style={{
+                fontFamily: "'Mulish'",
+                color: '#5e6d67',
+                fontSize: 16,
+                lineHeight: 1.78,
+                marginBottom: 18,
+              }}
+            >
+              We've put together a few handy tips to help you cut and serve your
+              cake with confidence.
+            </p>
+            <a href="/blog/cutting-cake-made-easy" className="text-link-green">
+              Read our cake cutting tips
+            </a>
+          </div>
         </div>
       </section>
     </div>

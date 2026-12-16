@@ -80,7 +80,11 @@ component to its key (via `PAGES` in [src/pages/registry.js](src/pages/registry.
 shoot **every** affected route. `not-found` is also shootable even though it isn't in
 `ROUTES`. Each signature cake page has its own key, `signature-<slug>` (e.g.
 `signature-blank-canvas`), generated from `src/data/cakes.js`; they all share
-`CakePage.jsx`, so a change to that page needs one or two cakes, not all nine. A change to a shared component (`Header`, `Footer`, `WaveDivider`) affects every
+`CakePage.jsx`, so a change to that page needs one or two cakes, not all nine. Blog posts
+work the same way: `blog-<slug>` (e.g. `blog-meet-our-baker`), generated from
+`src/data/blog.js`, all sharing `BlogPost.jsx`. Each run first deletes the earlier shots
+whose names start with `<route>-`, so shooting `blog` also wipes any `blog-<slug>` shots
+(and `signature` any `signature-<slug>` ones): shoot the parent page first. A change to a shared component (`Header`, `Footer`, `WaveDivider`) affects every
 page — shoot `home` plus one other page that uses it, and say in the PR that the rest
 share the same component.
 
