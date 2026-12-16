@@ -560,6 +560,186 @@ textarea:focus {
   }
 }
 
+/* ── Cupcakes: box cards, themed block, order pop-up ──
+   /cupcakes (src/pages/Cupcakes.jsx) and the modal it opens
+   (src/components/Dialog.jsx), which wraps the same enquiry form as the cake
+   pages. */
+
+/* #boxes and #themed are linked from every cake page's "Pair it with" tiles.
+   The offset keeps the sticky header off the section's top. */
+.la-anchor {
+  scroll-margin-top: 80px;
+}
+
+.la-box-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #dcefe2;
+  border-radius: 22px;
+  padding: 38px 28px 32px;
+  text-align: center;
+}
+.la-box-card-dark {
+  background: #4f6f66;
+}
+.la-box-card :where(a, button) {
+  margin-top: 22px;
+  min-height: var(--tap);
+}
+.la-box-card-dark .btn-white:focus-visible {
+  outline-color: #fffdf9;
+}
+
+/* The ribbon is clipped to the card's corner by its overflow. */
+.la-themed {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(79, 111, 102, 0.12);
+  border-radius: 26px;
+  padding: 56px 40px 44px;
+}
+.la-ribbon {
+  position: absolute;
+  top: 28px;
+  right: -48px;
+  width: 190px;
+  transform: rotate(45deg);
+  background: #4f6f66;
+  color: #fff;
+  font-family: 'Mulish', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  /* Left padding balances the trailing letter-spacing. */
+  padding: 7px 0 7px 0.22em;
+  box-shadow: 0 6px 14px -8px rgba(47, 59, 55, 0.55);
+}
+.la-themed-photos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.la-themed-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* Sized to the viewport, not the page, so it fits a 390px phone and scrolls
+   inside itself when the form is taller than the screen. The heading row
+   sticks, so the close button never scrolls away. */
+.la-dialog {
+  width: min(600px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fffdf9;
+  color: inherit;
+  box-shadow: 0 30px 60px -20px rgba(47, 59, 55, 0.45);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.la-dialog::backdrop {
+  background: rgba(47, 59, 55, 0.55);
+}
+.la-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 14px 12px 28px;
+  background: #fffdf9;
+  border-bottom: 1px solid rgba(79, 111, 102, 0.12);
+}
+/* An X drawn with two bars, so there is no "×" for a screen reader to read;
+   the button's name comes from its aria-label. */
+.la-dialog-close {
+  position: relative;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.la-dialog-close:hover {
+  background: #eef7f0;
+}
+.la-dialog-close::before,
+.la-dialog-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: #4f6f66;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.la-dialog-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.la-dialog-body {
+  padding: 20px 28px 28px;
+}
+/* The dialog is already the card, so the form drops its own. */
+.la-dialog .la-enquiry {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.la-dialog .la-enquiry-sent {
+  padding: 16px 0 8px;
+}
+
+@media (max-width: 900px) {
+  .la-themed {
+    padding: 56px 22px 36px;
+  }
+}
+@media (max-width: 700px) {
+  .la-themed-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+/* A tighter ribbon, and the heading a little lower, so the two don't meet
+   on a phone. */
+@media (max-width: 560px) {
+  .la-themed {
+    padding-top: 66px;
+  }
+  .la-ribbon {
+    top: 18px;
+    right: -54px;
+    width: 170px;
+    font-size: 11px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 480px) {
+  .la-dialog-head {
+    padding-left: 20px;
+  }
+  .la-dialog-body {
+    padding: 16px 20px 24px;
+  }
+}
+
 /* ── Nav ── */
 .la-burger {
   display: none;
