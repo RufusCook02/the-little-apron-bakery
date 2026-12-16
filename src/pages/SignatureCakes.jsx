@@ -1,4 +1,5 @@
-import { sig } from '../data/cakes.js'
+import { sig, fromPrice } from '../data/cakes.js'
+import { ROUTE_BY_KEY, cakeRouteKey } from '../data/routes.js'
 import Img from '../components/Img.jsx'
 
 export default function SignatureCakes() {
@@ -28,7 +29,7 @@ export default function SignatureCakes() {
               color: '#6f9486',
             }}
           >
-            Set pricing · made effortless
+            Set pricing · Fan favourites
           </span>
           <h1
             style={{
@@ -50,9 +51,9 @@ export default function SignatureCakes() {
               lineHeight: 1.78,
             }}
           >
-            Our most-loved cake styles, ready to order with set pricing. Choose
-            your style, size, flavour and colours — we'll take care of the rest.
-            All cakes are filled and decorated in buttercream.
+            Our most loved cake styles, ready to order and collect for any
+            event. Choose your style, size, flavour and colour. We'll take care
+            of the rest.
           </p>
         </div>
       </section>
@@ -69,109 +70,75 @@ export default function SignatureCakes() {
             gap: 28,
           }}
         >
-          {sig.map((cake, i) => (
-            <div
-              key={i}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                borderRadius: 22,
-                overflow: 'hidden',
-                background: '#f6fbf3',
-                border: '1px solid rgba(79,111,102,.12)',
-              }}
-            >
-              <div style={{ position: 'relative' }}>
-                <Img
-                  src={cake.img}
-                  sizes="(max-width: 900px) 92vw, 360px"
-                  alt={cake.name}
-                  style={{
-                    width: '100%',
-                    aspectRatio: '1/1',
-                    objectFit: 'cover',
-                  }}
-                />
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: 14,
-                    right: 14,
-                    background: 'rgba(255,255,255,.94)',
-                    color: '#4f6f66',
-                    fontFamily: "'Mulish'",
-                    fontWeight: 700,
-                    fontSize: 13,
-                    letterSpacing: '.04em',
-                    padding: '7px 14px',
-                    borderRadius: 999,
-                  }}
-                >
-                  From {cake.from}
-                </span>
-              </div>
+          {sig.map((cake) => {
+            const href = ROUTE_BY_KEY[cakeRouteKey(cake.slug)].path
+            return (
               <div
+                key={cake.slug}
                 style={{
-                  padding: '24px 24px 26px',
                   display: 'flex',
                   flexDirection: 'column',
-                  flex: 1,
+                  borderRadius: 22,
+                  overflow: 'hidden',
+                  background: '#f6fbf3',
+                  border: '1px solid rgba(79,111,102,.12)',
                 }}
               >
-                <h2
-                  style={{
-                    fontFamily: "'Cormorant Garamond',serif",
-                    fontWeight: 600,
-                    color: '#3f5750',
-                    fontSize: 'var(--fs-h3)',
-                    marginBottom: 8,
-                  }}
-                >
-                  {cake.name}
-                </h2>
-                <p
-                  style={{
-                    fontFamily: "'Mulish'",
-                    color: '#6a7872',
-                    fontSize: 15,
-                    lineHeight: 1.65,
-                    marginBottom: 16,
-                  }}
-                >
-                  {cake.blurb}
-                </p>
+                <div style={{ position: 'relative' }}>
+                  {/* A mouse shortcut to the same page as the name and the
+                      button, so it is kept out of the tab order and the
+                      accessibility tree rather than announced a third time. */}
+                  <a href={href} tabIndex={-1} aria-hidden="true">
+                    <Img
+                      src={cake.img}
+                      sizes="(max-width: 900px) 92vw, 360px"
+                      alt=""
+                      style={{
+                        width: '100%',
+                        aspectRatio: '1/1',
+                        objectFit: 'cover',
+                      }}
+                    />
+                  </a>
+                  <span className="la-from-badge">From ${fromPrice(cake)}</span>
+                </div>
                 <div
                   style={{
-                    borderTop: '1px dashed rgba(79,111,102,.25)',
-                    paddingTop: 14,
-                    marginBottom: 18,
+                    padding: '24px 24px 26px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: 6,
+                    flex: 1,
                   }}
                 >
-                  {cake.prices.map((p, j) => (
-                    <div
-                      key={j}
-                      style={{
-                        fontFamily: "'Mulish'",
-                        fontSize: 14,
-                        color: '#5e6d67',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        gap: 10,
-                      }}
-                    >
-                      <span>{p}</span>
-                    </div>
-                  ))}
+                  <h2
+                    style={{
+                      fontFamily: "'Cormorant Garamond',serif",
+                      fontWeight: 600,
+                      color: '#3f5750',
+                      fontSize: 'var(--fs-h3)',
+                      marginBottom: 8,
+                    }}
+                  >
+                    <a href={href}>{cake.name}</a>
+                  </h2>
+                  <p
+                    style={{
+                      fontFamily: "'Mulish'",
+                      color: '#6a7872',
+                      fontSize: 15,
+                      lineHeight: 1.65,
+                      marginBottom: 20,
+                    }}
+                  >
+                    {cake.blurb}
+                  </p>
+                  <a href={href} className="btn-sm-green">
+                    Order me<span className="sr-only">: {cake.name}</span>
+                  </a>
                 </div>
-                <a href="/order" className="btn-sm-green">
-                  Order this style
-                </a>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 
@@ -321,7 +288,7 @@ export default function SignatureCakes() {
                 lineHeight: 1.75,
               }}
             >
-              Cakes can get expensive — so we've created options to suit
+              Cakes can get expensive, so we've created options to suit
               different budgets without compromising on style or taste.
             </p>
           </div>
@@ -375,7 +342,7 @@ export default function SignatureCakes() {
                   lineHeight: 1.6,
                 }}
               >
-                Boxes of 6, 12 or 24 — a sweet option on its own or alongside a
+                Boxes of 6, 12 or 24. A sweet option on its own or alongside a
                 cake.
               </p>
             </a>
@@ -421,11 +388,12 @@ export default function SignatureCakes() {
                   lineHeight: 1.6,
                 }}
               >
-                Hands-on classes to learn the art of baking and decorating.
+                Enjoy DIY? Hands-on classes to learn the art of baking and
+                decorating.
               </p>
             </a>
             <a
-              href="/order"
+              href={ROUTE_BY_KEY[cakeRouteKey('blank-canvas')].path}
               className="card-hover-sm"
               style={{
                 display: 'block',
@@ -466,8 +434,8 @@ export default function SignatureCakes() {
                   lineHeight: 1.6,
                 }}
               >
-                A simple buttercream cake from $40 — minimal fuss, maximum
-                charm.
+                A simple, yet tasty cake starting from $40 with room to add your
+                creative flair.
               </p>
             </a>
           </div>

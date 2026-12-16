@@ -83,6 +83,11 @@ export default function App({ initialPath = '/' }) {
     applyHead(route)
   }, [route])
 
+  // `name` keys this form's sent/submitting/submitError state, and its part
+  // before any ':' is the form type sent to the API (contact | order |
+  // workshop | cake | cupcakes). A form that appears on many pages adds a
+  // suffix (each cake page submits as 'cake:<slug>'), so sending an enquiry
+  // for one cake doesn't show "received" on every other cake's page.
   const handleSubmit = (name) => async (e) => {
     e.preventDefault()
     const entries = [...new FormData(e.target).entries()]
@@ -112,7 +117,7 @@ export default function App({ initialPath = '/' }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          form: name,
+          form: name.split(':')[0],
           fields,
           meta: { honeypot: honeypot || '', elapsedMs },
           ...(attachments.length ? { attachments } : {}),
@@ -162,7 +167,12 @@ export default function App({ initialPath = '/' }) {
       </div>
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="main">
+        {/* Keyed by route so moving between two pages that share a component
+            (one cake page to another) starts the new page fresh: form
+            fields, accordion and all. */}
         <Page
+          key={route.key}
+          route={route}
           orderOpen={orderOpen}
           setOrderOpen={setOrderOpen}
           sent={sent}

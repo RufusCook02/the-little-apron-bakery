@@ -1,4 +1,5 @@
-import { sigPreview } from '../data/cakes.js'
+import { sigPreview, fromPrice } from '../data/cakes.js'
+import { ROUTE_BY_KEY, cakeRouteKey } from '../data/routes.js'
 import WaveDivider from '../components/WaveDivider.jsx'
 import Img from '../components/Img.jsx'
 
@@ -228,10 +229,10 @@ export default function Home() {
               gap: 22,
             }}
           >
-            {sigPreview.map((cake, i) => (
+            {sigPreview.map((cake) => (
               <a
-                key={i}
-                href="/signature"
+                key={cake.slug}
+                href={ROUTE_BY_KEY[cakeRouteKey(cake.slug)].path}
                 className="card-hover"
                 style={{
                   display: 'block',
@@ -244,7 +245,9 @@ export default function Home() {
                 <Img
                   src={cake.img}
                   sizes="(max-width: 900px) 45vw, 270px"
-                  alt={cake.name}
+                  // The name is right below, inside the same link, so the
+                  // photo would only repeat it.
+                  alt=""
                   style={{
                     width: '100%',
                     aspectRatio: '4/5',
@@ -272,7 +275,7 @@ export default function Home() {
                       marginTop: 4,
                     }}
                   >
-                    From {cake.from}
+                    From ${fromPrice(cake)}
                   </p>
                 </div>
               </a>

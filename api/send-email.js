@@ -2,6 +2,20 @@ const FORMS = {
   contact: 'New contact form message',
   order: 'New custom cake enquiry',
   workshop: 'New workshop interest registration',
+  // The enquiry form on each /signature/<slug> page. Its `cake` field names
+  // the cake, and is appended to the subject below.
+  cake: 'Signature cake enquiry',
+  // Reserved for the cupcake order form on /cupcakes, which reuses the same
+  // enquiry form component.
+  cupcakes: 'Cupcake order enquiry',
+}
+
+// So the inbox shows which cake at a glance: "Signature cake enquiry: Unicorn".
+function subjectFor(form, fields) {
+  const cake = typeof fields.cake === 'string' ? fields.cake.trim() : ''
+  return form === 'cake' && cake
+    ? `${FORMS[form]}: ${cake.slice(0, 80)}`
+    : FORMS[form]
 }
 
 const MAX_ATTACHMENTS = 5
@@ -103,7 +117,7 @@ export default async function handler(req, res) {
           typeof fields.email === 'string' && EMAIL_RE.test(fields.email.trim())
             ? { email: fields.email.trim() }
             : undefined,
-        subject: FORMS[form],
+        subject: subjectFor(form, fields),
         htmlContent: `<table>${rows}</table>`,
         ...(validAttachments && validAttachments.length
           ? {
