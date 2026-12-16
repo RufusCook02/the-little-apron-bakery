@@ -8,9 +8,12 @@
 // `key` deliberately matches the old hash-route names, so
 // `npm run screenshot -- --route signature` keeps working. Each signature cake
 // also gets its own route, generated from src/data/cakes.js by `cakeRoute`
-// below, e.g. `npm run screenshot -- --route signature-blank-canvas`.
+// below, e.g. `npm run screenshot -- --route signature-blank-canvas`, and each
+// blog post likewise from src/data/blog.js by `postRoute`, e.g.
+// `--route blog-meet-our-baker`.
 
 import { sig, fromPrice } from './cakes.js'
+import { posts } from './blog.js'
 
 // `origin` is the canonical production domain. It is the ONLY place the domain
 // is written in application code — every canonical, og:url and sitemap entry
@@ -42,6 +45,24 @@ function cakeRoute(cake) {
     description: `${cake.name} signature cake from $${fromPrice(cake)}, handmade in Hamilton, NZ. ${cake.blurb} Choose your size, flavour and colour.`,
     cake: cake.slug,
     image: cake.img,
+  }
+}
+
+// One page per blog post, at /blog/<slug>, all rendered by
+// src/pages/BlogPost.jsx, which looks the post up by `post`. Blog sits under
+// Our Story, so the trail is Home > Our Story > Blog > <post>.
+export const postRouteKey = (slug) => `blog-${slug}`
+
+function postRoute(post) {
+  return {
+    key: postRouteKey(post.slug),
+    label: post.title,
+    parent: 'blog',
+    path: `/blog/${post.slug}`,
+    title: `${post.title} | The Little Apron`,
+    description: post.description,
+    post: post.slug,
+    image: post.img,
   }
 }
 
@@ -134,6 +155,7 @@ export const ROUTES = [
     description:
       'Notes, bakes and behind-the-scenes from The Little Apron kitchen in Hamilton, New Zealand.',
   },
+  ...posts.map(postRoute),
   {
     key: 'faqs',
     label: 'FAQs',
@@ -174,9 +196,10 @@ export const ROUTE_BY_KEY = Object.fromEntries(ROUTES.map((r) => [r.key, r]))
 export const ROUTE_BY_PATH = Object.fromEntries(ROUTES.map((r) => [r.path, r]))
 
 // Home down to `route`, following `parent` keys: for a cake page that is
-// Home > Sweet Stuff > Signature Cakes > <cake>. Shared by the BreadcrumbList
-// in src/lib/schema.js and the visible breadcrumb on each cake page, so the two
-// can't disagree. Returns [] for home itself.
+// Home > Sweet Stuff > Signature Cakes > <cake>, for a blog post
+// Home > Our Story > Blog > <post>. Shared by the BreadcrumbList in
+// src/lib/schema.js and the visible breadcrumb on each cake and post page, so
+// the two can't disagree. Returns [] for home itself.
 export function trailFor(route) {
   const trail = []
   let current = route
