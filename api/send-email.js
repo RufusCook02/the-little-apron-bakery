@@ -5,17 +5,20 @@ const FORMS = {
   // The enquiry form on each /signature/<slug> page. Its `cake` field names
   // the cake, and is appended to the subject below.
   cake: 'Signature cake enquiry',
-  // Reserved for the cupcake order form on /cupcakes, which reuses the same
-  // enquiry form component.
+  // The order pop-up on /cupcakes, which reuses the same enquiry form. Its
+  // `size` field (the box the customer settled on) is appended below.
   cupcakes: 'Cupcake order enquiry',
 }
 
-// So the inbox shows which cake at a glance: "Signature cake enquiry: Unicorn".
+// Which field names the item, per form, so the inbox shows it at a glance:
+// "Signature cake enquiry: Unicorn", "Cupcake order enquiry: Box of 12".
+const SUBJECT_FIELD = { cake: 'cake', cupcakes: 'size' }
+
 function subjectFor(form, fields) {
-  const cake = typeof fields.cake === 'string' ? fields.cake.trim() : ''
-  return form === 'cake' && cake
-    ? `${FORMS[form]}: ${cake.slice(0, 80)}`
-    : FORMS[form]
+  const key = SUBJECT_FIELD[form]
+  const value = key ? fields[key] : undefined
+  const detail = typeof value === 'string' ? value.trim() : ''
+  return detail ? `${FORMS[form]}: ${detail.slice(0, 80)}` : FORMS[form]
 }
 
 const MAX_ATTACHMENTS = 5

@@ -19,7 +19,9 @@ export function metaFor(route) {
     // spec'd on `property`, Twitter and description on `name`.
     tags: [
       ['name', 'description', route.description],
-      ['property', 'og:type', 'website'],
+      // A blog post is an article (no article:published_time, for the same
+      // reason its BlogPosting has no dates); every other page is the website.
+      ['property', 'og:type', route.post ? 'article' : 'website'],
       ['property', 'og:site_name', SITE.name],
       ['property', 'og:locale', 'en_NZ'],
       ['property', 'og:title', route.title],

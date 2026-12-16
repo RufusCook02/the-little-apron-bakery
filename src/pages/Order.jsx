@@ -416,7 +416,7 @@ export default function Order({
               >
                 The essentials
               </h3>
-              <input type="hidden" name="ts" ref={tsRef} defaultValue="" />
+              <input type="hidden" name="ts" ref={tsRef} />
               <input
                 type="text"
                 name="website"
