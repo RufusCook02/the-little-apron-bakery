@@ -44,7 +44,7 @@ export const sig = [
   {
     slug: 'unicorn',
     name: 'Unicorn',
-    img: '/assets/signature/unicorn.jpg',
+    img: '/assets/signature/unicorn-white.jpg',
     alt: 'A tall white cake with a gold unicorn horn and ears, closed eyelashes and a mane of pink, lilac, blue and yellow piped buttercream',
     blurb: 'A little magic, a lot of sweetness and a touch of sparkle.',
     description: [
@@ -96,7 +96,7 @@ export const sig = [
   {
     slug: 'heart-buttercream',
     name: 'Heart & Buttercream',
-    img: '/assets/signature/heart-buttercream.jpg',
+    img: '/assets/signature/heart-buttercream-white.jpg',
     alt: 'A cream buttercream cake with a ring of pink piped shells on top and little pink hearts piped around the sides',
     blurb: 'Bold, romantic and made to make a statement.',
     description: [
@@ -146,7 +146,7 @@ export const sig = [
   {
     slug: 'vintage-bow',
     name: 'Vintage Bow',
-    img: '/assets/signature/vintage-bow.jpg',
+    img: '/assets/signature/vintage-bow-white.jpg',
     alt: 'A cream buttercream cake with vintage piping, sugar pearls, a white satin ribbon bow and a pink candle',
     blurb: 'Sweet, delicate and effortlessly cute.',
     description: [

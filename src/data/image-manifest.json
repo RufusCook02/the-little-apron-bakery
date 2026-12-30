@@ -64,6 +64,16 @@
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
   },
+  "/assets/cupcakes/box-of-12.jpg": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1440]
+  },
+  "/assets/cupcakes/box-of-6.jpg": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1440]
+  },
   "/assets/cupcakes/flowers.jpg": {
     "w": 1350,
     "h": 1800,
@@ -78,6 +88,11 @@
     "w": 1350,
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/cupcakes/img-2235-close.jpg": {
+    "w": 1040,
+    "h": 1300,
+    "widths": [200, 400, 800, 1040]
   },
   "/assets/cupcakes/img-2235.jpg": {
     "w": 1350,
@@ -309,6 +324,11 @@
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
   },
+  "/assets/signature/heart-buttercream-white.jpg": {
+    "w": 1600,
+    "h": 1600,
+    "widths": [200, 400, 800, 1200, 1600]
+  },
   "/assets/signature/heart-buttercream.jpg": {
     "w": 1350,
     "h": 1800,
@@ -319,10 +339,20 @@
     "h": 768,
     "widths": [200, 400, 686]
   },
+  "/assets/signature/unicorn-white.jpg": {
+    "w": 1620,
+    "h": 1620,
+    "widths": [200, 400, 800, 1200, 1600]
+  },
   "/assets/signature/unicorn.jpg": {
     "w": 1350,
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/vintage-bow-white.jpg": {
+    "w": 1300,
+    "h": 1300,
+    "widths": [200, 400, 800, 1200, 1300]
   },
   "/assets/signature/vintage-bow.jpg": {
     "w": 1350,

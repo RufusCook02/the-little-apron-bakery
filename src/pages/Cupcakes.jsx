@@ -14,7 +14,7 @@ const BOXES = [
 
 const THEMED_PHOTOS = [
   {
-    src: '/assets/cupcakes/img-2235.jpg',
+    src: '/assets/cupcakes/img-2235-close.jpg',
     alt: 'Six cupcakes on a cooling rack, swirled with blue and cream buttercream and topped with sugar seashells, starfish and pearls',
   },
   {
@@ -28,6 +28,14 @@ const THEMED_PHOTOS = [
   {
     src: '/assets/cupcakes/blue.jpg',
     alt: 'Five cupcakes on a white plate, piped with teal and cream buttercream rosettes and topped with blue sugar starfish and pearls',
+  },
+  {
+    src: '/assets/cupcakes/box-of-6.jpg',
+    alt: 'A box of six cupcakes piped with red, orange and yellow buttercream rosettes, stars and ruffles',
+  },
+  {
+    src: '/assets/cupcakes/box-of-12.jpg',
+    alt: 'A box of twelve cupcakes piped with pink and yellow buttercream swirls and ruffles, dotted with white sugar pearls',
   },
 ]
 
@@ -310,7 +318,7 @@ export default function Cupcakes({
                   <Img
                     src={photo.src}
                     alt={photo.alt}
-                    sizes="(max-width: 700px) calc(50vw - 56px), (max-width: 900px) calc(25vw - 37px), 204px"
+                    sizes="(max-width: 700px) calc(50vw - 56px), (max-width: 900px) calc(33vw - 50px), 277px"
                   />
                 </li>
               ))}
