@@ -99,7 +99,7 @@ const PAIRINGS = [
   {
     title: 'Basic cupcakes',
     href: '/cupcakes#boxes',
-    img: '/assets/cupcakes/blue.jpg',
+    img: '/assets/cupcakes/blue-white.jpg',
     alt: 'Five cupcakes on a white plate, piped with teal and cream buttercream rosettes, blue starfish and sugar pearls',
   },
 ]

@@ -82,16 +82,13 @@ export default function SweetStuff() {
             }}
           >
             <Img
-              src="/assets/signature/vintage.jpg"
+              src="/assets/signature/vintage-white.jpg"
               sizes="(max-width: 900px) 92vw, 360px"
               alt="Peach vintage-style buttercream cake with piped shell borders, ruffles and pearls"
               style={{
                 width: '100%',
                 aspectRatio: '4/3',
                 objectFit: 'cover',
-                // Portrait photo in a landscape crop: the centre cut loses
-                // the bottom tier, so sit the window lower on the cake.
-                objectPosition: '50% 65%',
               }}
             />
             <div style={{ padding: '28px 28px 32px' }}>

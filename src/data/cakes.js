@@ -61,7 +61,7 @@ export const sig = [
   {
     slug: 'vintage-frills',
     name: 'Vintage Frills',
-    img: '/assets/signature/vintage.jpg',
+    img: '/assets/signature/vintage-white.jpg',
     alt: 'A peach buttercream cake with vintage shell piping around the top and base and a frilled border with pearls',
     blurb: 'Timeless charm meets deliciousness.',
     description: [
@@ -164,7 +164,7 @@ export const sig = [
   {
     slug: 'mini-me',
     name: 'Mini Me',
-    img: '/assets/signature/mini-me.jpg',
+    img: '/assets/signature/mini-me-white.jpg',
     alt: 'A small, tall white buttercream cake with a ring of pink piped shells on top and pink piped hearts',
     blurb: 'A little cake with a lot of personality designed how you wish.',
     description: [

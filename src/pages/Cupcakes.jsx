@@ -18,7 +18,7 @@ const THEMED_PHOTOS = [
     alt: 'Six cupcakes on a cooling rack, swirled with blue and cream buttercream and topped with sugar seashells, starfish and pearls',
   },
   {
-    src: '/assets/cupcakes/img-1242.jpg',
+    src: '/assets/cupcakes/img-1242-white.jpg',
     alt: 'Five cupcakes on a white plate, each piped as a pink buttercream flower with a yellow centre and green leaves',
   },
   {
@@ -26,7 +26,7 @@ const THEMED_PHOTOS = [
     alt: 'Four chocolate cupcakes piped with yellow and pink buttercream swirls, stars and ruffles, dotted with white sugar pearls',
   },
   {
-    src: '/assets/cupcakes/blue.jpg',
+    src: '/assets/cupcakes/blue-white.jpg',
     alt: 'Five cupcakes on a white plate, piped with teal and cream buttercream rosettes and topped with blue sugar starfish and pearls',
   },
   {

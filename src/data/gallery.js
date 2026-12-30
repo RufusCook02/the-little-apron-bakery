@@ -115,6 +115,10 @@ export const gallery = [
     alt: 'White cake with a dark chocolate drip and crushed chocolate, ringed with chocolate buttercream swirls and chocolate balls',
   },
   {
+    src: '/assets/gallery/img-2439-white.jpg',
+    alt: 'Lemon meringue cake covered in swirled, toasted meringue and topped with three dried lemon slices',
+  },
+  {
     src: '/assets/signature/canvas.jpg',
     alt: 'Smooth white buttercream cake, left plain and ready to top',
   },

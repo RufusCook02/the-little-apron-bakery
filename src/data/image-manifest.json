@@ -59,6 +59,11 @@
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
   },
+  "/assets/cupcakes/blue-white.jpg": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1440]
+  },
   "/assets/cupcakes/blue.jpg": {
     "w": 1350,
     "h": 1800,
@@ -83,6 +88,11 @@
     "w": 1032,
     "h": 1800,
     "widths": [200, 400, 800, 1032]
+  },
+  "/assets/cupcakes/img-1242-white.jpg": {
+    "w": 1440,
+    "h": 1800,
+    "widths": [200, 400, 800, 1200, 1440]
   },
   "/assets/cupcakes/img-1242.jpg": {
     "w": 1350,
@@ -163,6 +173,11 @@
     "w": 1350,
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/gallery/img-2439-white.jpg": {
+    "w": 1600,
+    "h": 1600,
+    "widths": [200, 400, 800, 1200, 1600]
   },
   "/assets/gallery/img-2439.jpg": {
     "w": 1350,
@@ -334,6 +349,11 @@
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
   },
+  "/assets/signature/mini-me-white.jpg": {
+    "w": 900,
+    "h": 900,
+    "widths": [200, 400, 800, 900]
+  },
   "/assets/signature/mini-me.jpg": {
     "w": 686,
     "h": 768,
@@ -358,6 +378,11 @@
     "w": 1350,
     "h": 1800,
     "widths": [200, 400, 800, 1200, 1350]
+  },
+  "/assets/signature/vintage-white.jpg": {
+    "w": 1600,
+    "h": 1600,
+    "widths": [200, 400, 800, 1200, 1600]
   },
   "/assets/signature/vintage.jpg": {
     "w": 1350,
