@@ -49,7 +49,7 @@ const sections = [
       },
       {
         label: 'Last-minute changes.',
-        text: 'Any changes requested inside the 7 day window are at our discretion and will incur a rush/admin fee. Once baking or custom topper creation has begun, no further changes can be made.',
+        text: 'Any changes requested inside the 7 day window are at our discretion and will incur the $40 administration fee. Once baking or custom topper creation has begun, no further changes can be made.',
       },
       {
         label: 'Artistic licence.',
