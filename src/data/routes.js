@@ -136,7 +136,7 @@ export const ROUTES = [
     path: '/order',
     title: 'Order a Custom Cake | The Little Apron',
     description:
-      'Tell us about your cake — date, size, flavours and inspiration photos — and Cushla will come back to you with a quote. Hamilton, Waikato.',
+      'Tell us about your cake (date, size, flavours and inspiration photos) and Cushla will come back to you with a quote. Hamilton, Waikato.',
   },
   {
     key: 'contact',
@@ -162,7 +162,7 @@ export const ROUTES = [
     path: '/faqs',
     title: 'Frequently Asked Questions | The Little Apron',
     description:
-      'Lead times, flavours, collection, allergens and how ordering works — the questions we are asked most about custom cakes at The Little Apron.',
+      'Lead times, flavours, collection, allergens and how ordering works: the questions we are asked most about custom cakes at The Little Apron.',
   },
   {
     key: 'terms',

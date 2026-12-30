@@ -56,7 +56,7 @@ export default function Gallery() {
               lineHeight: 1.78,
             }}
           >
-            A look through cakes we've loved making – birthdays, weddings, baby
+            A look through cakes we've loved making: birthdays, weddings, baby
             showers and everything in between. Spot something you like?{' '}
             <a
               href="/order"

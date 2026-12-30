@@ -34,10 +34,8 @@ export const faqs = [
       "Fill out our enquiry form with your date, size, flavour, and any design ideas or inspiration pictures. We'll come back to you to confirm pricing and availability, then a deposit secures your booking.",
   },
   {
-    // Placeholder: confirm actual lead times with Cushla before publishing
-    unconfirmed: true,
     q: 'How far in advance should I order?',
-    a: "We suggest at least 2 weeks notice for most celebration cakes, and more for weddings or large events. If your date is coming up fast, enquire anyway — we'll let you know if we can help.",
+    a: 'At least 2 weeks prior. For anything less, please contact us directly to check availability. Acceptance of last-minute bookings depends on the complexity of the order and our availability.',
   },
   {
     q: 'What sizes and servings do you offer?',
@@ -53,17 +51,28 @@ export const faqs = [
   },
   {
     q: 'Do you deliver, or is it pickup only?',
-    a: 'Cakes are collected from us in Hamilton on your chosen date.',
+    a: 'Orders are collection only, from us in Hamilton on your chosen date, unless delivery has been organised with us.',
   },
   {
-    // Placeholder: confirm actual deposit % and payment methods with Cushla before publishing
-    unconfirmed: true,
     q: 'How do I pay, and is a deposit required?',
-    a: 'A deposit of 50% confirms your booking, with the balance due before collection. We accept bank transfer or eftpos on collection.',
+    a: "A 50% non-refundable deposit confirms your booking, with the balance due 7 days before your collection date. Payment is by bank transfer, and we'll send you an invoice with the details.",
   },
   {
     q: 'Can I change my order after booking?',
-    a: "Yes, where possible — get in touch as soon as you know what you'd like to change. Changes close to your collection date may be limited depending on the request.",
+    a: (
+      <>
+        Yes, where possible. Please send any changes to your design, size or
+        flavours in writing at least 7 days before your collection date. Changes
+        can't be guaranteed, and later ones are at our discretion and incur a
+        fee. See our{' '}
+        <a href="/terms" style={linkStyle}>
+          Terms &amp; Conditions
+        </a>{' '}
+        for the details.
+      </>
+    ),
+    schemaAnswer:
+      "Yes, where possible. Please send any changes to your design, size or flavours in writing at least 7 days before your collection date. Changes can't be guaranteed, and later ones are at our discretion and incur a fee. See our Terms & Conditions for the details.",
   },
   {
     q: 'What if I need to cancel?',
@@ -83,14 +92,14 @@ export const faqs = [
     q: 'Do you run cake decorating workshops?',
     a: (
       <>
-        Workshops are launching soon for both kids and adults —{' '}
+        Workshops are launching soon for both kids and adults.{' '}
         <a href="/workshops" style={linkStyle}>
-          register your interest
+          Register your interest
         </a>{' '}
         to be first to know when dates open.
       </>
     ),
     schemaAnswer:
-      'Workshops are launching soon for both kids and adults — register your interest to be first to know when dates open.',
+      'Workshops are launching soon for both kids and adults. Register your interest to be first to know when dates open.',
   },
 ]
