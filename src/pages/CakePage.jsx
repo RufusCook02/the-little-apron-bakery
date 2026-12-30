@@ -92,7 +92,7 @@ const PAIRINGS = [
   {
     title: 'Themed cupcakes',
     href: '/cupcakes#themed',
-    img: '/assets/cupcakes/img-2235.jpg',
+    img: '/assets/cupcakes/img-2235-close.jpg',
     alt: 'Six cupcakes swirled with blue and cream buttercream, topped with sugar seashells, starfish and pearls',
   },
   {
@@ -104,7 +104,7 @@ const PAIRINGS = [
   {
     title: 'Basic cupcakes',
     href: '/cupcakes#boxes',
-    img: '/assets/cupcakes/blue.jpg',
+    img: '/assets/cupcakes/blue-white.jpg',
     alt: 'Five cupcakes on a white plate, piped with teal and cream buttercream rosettes, blue starfish and sugar pearls',
   },
 ]

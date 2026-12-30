@@ -36,7 +36,7 @@ export const posts = [
       'American buttercream or Swiss meringue buttercream? How each is made, how they taste and finish, and why Swiss meringue is our favourite.',
     excerpt:
       "When it comes to choosing the perfect cake, it's not just the cake itself that plays a part. It's also the buttercream.",
-    img: '/assets/signature/vintage.jpg',
+    img: '/assets/signature/vintage-white.jpg',
     alt: 'A peach buttercream cake with vintage shell piping around the top and base and a frilled border with pearls',
     imgPosition: 'center 55%',
   },
