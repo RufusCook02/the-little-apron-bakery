@@ -15,12 +15,22 @@
 // `description` is each cake page's copy, one string per paragraph. `blurb` is
 // the shorter line on the /signature card. `note` is the small "*Please note"
 // line under the description, where Cushla gave one.
+//
+// Two optional fields change the enquiry form on that cake's page.
+// `chocolateLabel` adds a required white/milk/dark chocolate select with that
+// label, and `singleFlavour` leaves out the cake flavour select.
 
 const FULLY_CUSTOMISABLE =
   'This cake is fully customisable. Choose your favourite cake flavour and colour scheme to match your vision.'
 
 const VINTAGE_NOTE =
   '*Please note that no two vintage cakes are the same, if you have specific piping styles you would like, please send inspiration picture post ordering.'
+
+export const CHOCOLATE_TYPES = [
+  'White chocolate',
+  'Milk chocolate',
+  'Dark chocolate',
+]
 
 export const sig = [
   {
@@ -86,6 +96,7 @@ export const sig = [
       'Topped with a creamy, decadent ganache drip, this cake is the perfect combination of fluffy cake, rich chocolate and elegant details of your choice.',
       'This cake is fully customisable. Choose your favourite cake and ganache flavour, as well as the icing colour to match your vision.',
     ],
+    chocolateLabel: 'Ganache type',
     note: '*Please note some toppings are extra, so send inspiration pictures and we can discuss your topping preferences.',
     sizes: [
       { label: '4" 4 layered', price: 105 },
@@ -118,8 +129,10 @@ export const sig = [
     description: [
       'For the chocolate lovers and those with the ultimate sweet tooth.',
       "Rich, chocolatey and full of indulgence, Willy Wonka is a delightful treat for anyone who believes there's no such thing as too much chocolate.",
-      "This cake is customisable. You have the chance to choose your cake flavour and chocolate type. If you or someone has a type of chocolate they adore, let us know and we'll do our best to add it to the creation.",
+      "This cake is customisable. You have the chance to choose your chocolate type. If you or someone has a type of chocolate they adore, let us know and we'll do our best to add it to the creation.",
     ],
+    chocolateLabel: 'Chocolate type',
+    singleFlavour: true,
     sizes: [
       { label: '4" 4 layered', price: 120 },
       { label: '6" 4 layered', price: 190 },
@@ -132,9 +145,8 @@ export const sig = [
     img: '/assets/signature/floral.jpg',
     alt: 'A cream buttercream cake flecked with gold leaf, crowned with fresh dahlias, daisies, lavender and dried orange slices',
     blurb: 'Buttercream finished with a crown of fresh seasonal blooms.',
-    // Interim copy: Cushla's change doc has no Floral text yet.
     description: [
-      'Buttercream finished with a crown of fresh seasonal blooms.',
+      'A beautiful arrangement of flowers as you wish (edible or not) and in your chosen colour scheme. It can have more or fewer flowers than pictured, depending on your vision.',
       FULLY_CUSTOMISABLE,
     ],
     sizes: [

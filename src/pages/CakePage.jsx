@@ -1,4 +1,9 @@
-import { SIG_BY_SLUG, fromPrice, sizeOption } from '../data/cakes.js'
+import {
+  CHOCOLATE_TYPES,
+  SIG_BY_SLUG,
+  fromPrice,
+  sizeOption,
+} from '../data/cakes.js'
 import { trailFor } from '../data/routes.js'
 import Img from '../components/Img.jsx'
 import Accordion from '../components/Accordion.jsx'
@@ -51,10 +56,10 @@ const DETAILS = [
         <p style={panelText}>
           Please note as each cake is custom and hand decorated, every cake is
           different! If you have a specific colour palette you'd like us to take
-          into account, please email us your order number (after ordering
-          online), and send through images of requested colour scheme. We will
-          do our best to match this. By ordering an online cake you are agreeing
-          to our full{' '}
+          into account, please email us your full name (after ordering online),
+          and send through images of requested colour scheme. We will do our
+          best to match this. By ordering an online cake you are agreeing to our
+          full{' '}
           <a
             href="/terms"
             style={{
@@ -215,6 +220,20 @@ export default function CakePage({
                   formName={`cake:${cake.slug}`}
                   item={cake.name}
                   sizeOptions={cake.sizes.map(sizeOption)}
+                  flavours={cake.singleFlavour ? null : undefined}
+                  extraSelects={
+                    cake.chocolateLabel
+                      ? [
+                          {
+                            name: 'chocolateType',
+                            label: cake.chocolateLabel,
+                            options: CHOCOLATE_TYPES,
+                            placeholder: 'Select a chocolate…',
+                            required: true,
+                          },
+                        ]
+                      : undefined
+                  }
                   idPrefix={`cake-${cake.slug}`}
                   sent={sent}
                   submitting={submitting}

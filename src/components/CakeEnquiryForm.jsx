@@ -43,7 +43,13 @@ function todayLocal() {
 //   itemField   - that hidden field's name (default 'cake')
 //   sizeOptions - option strings for the required size select
 //   sizeLabel   - its label (default 'Size & price')
-//   flavours, colours - option lists, defaulting to the cake ones above
+//   flavours, colours - option lists, defaulting to the cake ones above. Pass
+//                 flavours={null} to leave the flavour select out, for a cake
+//                 that only comes in one flavour
+//   flavourLabel - the flavour select's label (default 'Cake flavour')
+//   extraSelects - more selects, shown after the flavour, each
+//                 { name, label, options, placeholder, note, required }
+//   notesPlaceholder - example text for the optional notes box
 //   idPrefix    - makes the input ids unique on the page
 //   sent, submitting, submitError, handleSubmit - passed down from App.jsx
 export default function CakeEnquiryForm({
@@ -54,6 +60,9 @@ export default function CakeEnquiryForm({
   sizeLabel = 'Size & price',
   flavours = FLAVOURS,
   colours = COLOURS,
+  flavourLabel = 'Cake flavour',
+  extraSelects = [],
+  notesPlaceholder,
   idPrefix = formName.replace(':', '-'),
   sent,
   submitting,
@@ -178,25 +187,55 @@ export default function CakeEnquiryForm({
           </select>
         </div>
 
-        <div>
-          <label htmlFor={id('flavour')} className="la-label">
-            Cake flavour <span aria-hidden="true">*</span>
-          </label>
-          <select
-            required
-            name="flavour"
-            id={id('flavour')}
-            className="la-input"
-            defaultValue=""
-          >
-            <option value="" disabled>
-              Select a flavour…
-            </option>
-            {flavours.map((opt) => (
-              <option key={opt}>{opt}</option>
-            ))}
-          </select>
-        </div>
+        {flavours && (
+          <div>
+            <label htmlFor={id('flavour')} className="la-label">
+              {flavourLabel} <span aria-hidden="true">*</span>
+            </label>
+            <select
+              required
+              name="flavour"
+              id={id('flavour')}
+              className="la-input"
+              defaultValue=""
+            >
+              <option value="" disabled>
+                Select a flavour…
+              </option>
+              {flavours.map((opt) => (
+                <option key={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {extraSelects.map((s) => (
+          <div key={s.name}>
+            <label htmlFor={id(s.name)} className="la-label">
+              {s.label}{' '}
+              {s.required ? (
+                <span aria-hidden="true">*</span>
+              ) : (
+                <span className="la-label-optional">{s.note}</span>
+              )}
+            </label>
+            <select
+              required={s.required}
+              name={s.name}
+              id={id(s.name)}
+              className="la-input"
+              defaultValue=""
+            >
+              {/* An optional select can go back to its empty option. */}
+              <option value="" disabled={s.required}>
+                {s.placeholder}
+              </option>
+              {s.options.map((opt) => (
+                <option key={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
+        ))}
 
         <div>
           <label htmlFor={id('colour')} className="la-label">
@@ -241,6 +280,7 @@ export default function CakeEnquiryForm({
             rows="3"
             name="dietary"
             id={id('dietary')}
+            placeholder={notesPlaceholder}
             className="la-input"
             style={{ resize: 'vertical' }}
           />

@@ -3,13 +3,21 @@ import Img from '../components/Img.jsx'
 import Dialog from '../components/Dialog.jsx'
 import CakeEnquiryForm from '../components/CakeEnquiryForm.jsx'
 
-// The basic boxes, and the one place their prices live. Swap 'Pricing TBC'
-// for the real price (e.g. '$30') once Cushla confirms them; the size select
-// in the order pop-up deliberately shows sizes only until then.
+// The basic boxes, and the one place their prices live. `one` is how a single
+// box reads mid-sentence, on the Order button and in the confirmation.
 const BOXES = [
-  { size: 'Box of 6', price: 'Pricing TBC' },
-  { size: 'Box of 12', price: 'Pricing TBC' },
-  { size: 'Box of 24', price: 'Pricing TBC' },
+  { size: 'Box of 6', price: 'From $36', one: 'box of 6' },
+  { size: 'Box of 12', price: 'From $65', one: 'box of 12' },
+  { size: 'Party Packs (24+)', price: 'From $120', one: 'party pack of 24+' },
+]
+
+// Shown on the page and offered in the order pop-up.
+const FILLINGS = [
+  'Milk chocolate ganache',
+  'White chocolate ganache',
+  'Berry compote',
+  'Lemon curd',
+  'Cream cheese icing',
 ]
 
 const THEMED_PHOTOS = [
@@ -39,9 +47,14 @@ const THEMED_PHOTOS = [
   },
 ]
 
-// What the email names, e.g. "box of 12 basic cupcakes". Also reads as the
+// One box as it reads in the pop-up's size select and in the email, matching
+// the cake pages: "Box of 12 – from $65".
+const boxOption = (box) => `${box.size} – ${box.price.replace('From', 'from')}`
+
+// What the email names, e.g. "basic cupcakes (box of 12)". Also reads as the
 // end of the form's "confirm the details of your ..." success message.
-const itemFor = (size) => `${size.toLowerCase()} basic cupcakes`
+const itemFor = (option) =>
+  `basic cupcakes (${BOXES.find((b) => boxOption(b) === option).one})`
 
 // With JS off (and in the prerendered HTML) the Order controls are links to
 // the general order form. Once hydrated they become buttons that open the
@@ -69,7 +82,7 @@ export default function Cupcakes({
 }) {
   const enhanced = useSyncExternalStore(neverChanges, onClient, onServer)
   const [open, setOpen] = useState(false)
-  const [box, setBox] = useState(BOXES[0].size)
+  const [box, setBox] = useState(boxOption(BOXES[0]))
   // Bumped each time the pop-up closes after a successful send, so the next
   // Order click gets a fresh form instead of the old "received" message. Each
   // round is its own form name, which is what keys App's sent/error state.
@@ -77,11 +90,11 @@ export default function Cupcakes({
   const formName = `cupcakes:box-${round}`
   const idPrefix = `cupcake-order-${round}`
 
-  const openFor = (size, button) => {
+  const openFor = (option, button) => {
     // Safari doesn't focus a button on click, and the dialog hands focus back
     // to whatever had it when it opened.
     button.focus()
-    setBox(size)
+    setBox(option)
     setOpen(true)
   }
 
@@ -158,8 +171,8 @@ export default function Cupcakes({
               lineHeight: 1.78,
             }}
           >
-            Perfect for parties, gifts or a last minute dessert sweet treat.
-            Choose from a variety of flavours and designs.
+            Perfect for parties, gifts or a last-minute sweet treat. Choose from
+            a variety of flavours and designs.
           </p>
         </div>
       </section>
@@ -183,12 +196,13 @@ export default function Cupcakes({
               marginBottom: 30,
             }}
           >
-            {BOXES.map(({ size, price }, i) => {
+            {BOXES.map((b, i) => {
+              const { size, price, one } = b
               const dark = i === 1
               const label = (
                 <>
                   Order
-                  <span className="sr-only"> a {size.toLowerCase()}</span>
+                  <span className="sr-only"> a {one}</span>
                 </>
               )
               return (
@@ -222,7 +236,7 @@ export default function Cupcakes({
                       type="button"
                       className={dark ? 'btn-white' : 'btn-primary'}
                       aria-haspopup="dialog"
-                      onClick={(e) => openFor(size, e.currentTarget)}
+                      onClick={(e) => openFor(boxOption(b), e.currentTarget)}
                     >
                       {label}
                     </button>
@@ -264,7 +278,7 @@ export default function Cupcakes({
                   color: '#7fa99a',
                 }}
               >
-                (plus $10)
+                (extra $2 per cupcake)
               </span>
             </h2>
             <div
@@ -278,11 +292,9 @@ export default function Cupcakes({
                 fontSize: 16,
               }}
             >
-              <span>♡ Milk chocolate ganache</span>
-              <span>♡ White chocolate ganache</span>
-              <span>♡ Lemon curd</span>
-              <span>♡ Cream cheese</span>
-              <span>♡ Berry compote</span>
+              {FILLINGS.map((filling) => (
+                <span key={filling}>♡ {filling}</span>
+              ))}
             </div>
           </div>
         </div>
@@ -350,8 +362,19 @@ export default function Cupcakes({
               formName={formName}
               item={itemFor(box)}
               itemField="item"
-              sizeOptions={BOXES.map((b) => b.size)}
+              sizeOptions={BOXES.map(boxOption)}
               sizeLabel="Box size"
+              flavourLabel="Cupcake flavour"
+              extraSelects={[
+                {
+                  name: 'filling',
+                  label: 'Filling',
+                  note: '(optional, extra $2 per cupcake)',
+                  options: FILLINGS,
+                  placeholder: 'No filling',
+                },
+              ]}
+              notesPlaceholder="e.g. gluten free, allergies, or how many cupcakes you'd like in a party pack"
               idPrefix={idPrefix}
               sent={sent}
               submitting={submitting}

@@ -130,6 +130,18 @@ export default function Workshops({
               looking for a creative experience, our workshops are a place to
               learn, laugh and create something delicious.
             </p>
+            <p
+              style={{
+                fontFamily: "'Mulish'",
+                color: '#5e6d67',
+                fontSize: 17,
+                lineHeight: 1.78,
+                marginTop: 14,
+              }}
+            >
+              Our workshops will be designed to cater to different skill levels,
+              themes and sometimes special requests.
+            </p>
           </div>
           <div
             style={{
@@ -262,7 +274,7 @@ export default function Workshops({
                   fontSize: 16,
                 }}
               >
-                Thank you — we'll be in touch the moment workshop dates are
+                Thank you! We'll be in touch the moment workshop dates are
                 released. xx
               </p>
             </div>

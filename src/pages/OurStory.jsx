@@ -60,7 +60,7 @@ export default function OurStory() {
               lineHeight: 1.78,
             }}
           >
-            I wear multiple aprons at The Little Apron – chief baker, decorator,
+            I wear multiple aprons at The Little Apron: chief baker, decorator,
             administrator, content creator and more. There was once a time when
             I was just a little girl learning to bake.
           </p>
@@ -386,7 +386,7 @@ export default function OurStory() {
                 stand mixer. The little mint green machine that started it all
                 and still goes strong. For years, baking remained something I
                 did for family and friends: birthday cakes, celebration cakes,
-                cupcakes – you name it.
+                cupcakes, you name it.
               </p>
             </div>
           </div>
@@ -526,7 +526,7 @@ export default function OurStory() {
                   marginBottom: 18,
                 }}
               >
-                The Little Apron is where everything came together – a new
+                The Little Apron is where everything came together: a new
                 chapter, and most importantly, a new apron. From being that
                 little kid in the kitchen to where I am today, the brand
                 represents the journey, the people who've been part of it, and

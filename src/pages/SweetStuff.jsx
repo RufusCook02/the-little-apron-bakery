@@ -157,8 +157,8 @@ export default function SweetStuff() {
                 }}
               >
                 Perfect for birthdays, school celebrations, gifting and little
-                sweet cravings — or that something extra when the cake just
-                isn't enough.
+                sweet cravings, or that something extra when the cake just isn't
+                enough.
               </p>
               <span className="text-link-green">Order cupcakes →</span>
             </div>
@@ -247,7 +247,7 @@ export default function SweetStuff() {
               marginBottom: 28,
             }}
           >
-            A few of the cakes we've loved making. Have a scroll — then bring
+            A few of the cakes we've loved making. Have a scroll, then bring
             your favourite along to your enquiry.
           </p>
           <ImageSlider photos={inspired} label="Get inspired photos" />
