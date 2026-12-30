@@ -316,8 +316,9 @@ export const POST_BODIES = {
         <li>
           <strong>Bring your cake to room temperature.</strong> Buttercream
           tastes its best when it's not too cold. Take your cake out of the
-          fridge at least 2 hours ahead of serving and place in a shaded area so
-          the icing and sponge can soften.
+          fridge 1 to 2 hours ahead of serving, depending on the heat of the
+          day, and keep it out of direct sunlight so the icing and sponge can
+          soften.
         </li>
       </ul>
 

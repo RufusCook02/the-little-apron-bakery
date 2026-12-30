@@ -125,7 +125,7 @@ export default function Contact({
                     fontSize: 16,
                   }}
                 >
-                  Thanks for reaching out — we'll reply as soon as we can. xx
+                  Thanks for reaching out! We'll reply as soon as we can. xx
                 </p>
               </div>
             ) : (

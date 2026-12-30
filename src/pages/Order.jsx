@@ -75,7 +75,7 @@ export default function Order({
     if (totalBytes > MAX_TOTAL_BYTES) {
       e.preventDefault()
       setFileError(
-        'Your images add up to more than 4MB combined — please remove one or choose smaller files.',
+        'Your images add up to more than 4MB combined. Please remove one or choose smaller files.',
       )
       return
     }
@@ -139,8 +139,8 @@ export default function Order({
             }}
           >
             Tell us a little about your dream cake and we'll be in touch to
-            bring it to life. Start with the essentials — add as much detail as
-            you like.
+            bring it to life. Start with the essentials and add as much detail
+            as you like.
           </p>
         </div>
       </section>
@@ -378,7 +378,7 @@ export default function Order({
                   marginBottom: 10,
                 }}
               >
-                Enquiry received — yay!
+                Enquiry received, yay!
               </h2>
               <p
                 style={{
@@ -958,7 +958,7 @@ export default function Order({
                 marginBottom: 24,
               }}
             >
-              From a little girl in a pink apron to The Little Apron — read the
+              From a little girl in a pink apron to The Little Apron: read the
               story behind the cakes, and follow along on socials to see the
               latest from the kitchen.
             </p>
