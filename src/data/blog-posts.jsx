@@ -123,7 +123,7 @@ export const POST_BODIES = {
       <h2>From CushsCreations to something new</h2>
       <p>
         For the last five years, my creations lived under the name
-        CushsCreations – something I started from my flat during university.
+        CushsCreations, something I started from my flat during university.
       </p>
       <p>
         I loved sharing my cakes online, experimenting with different designs
@@ -268,7 +268,7 @@ export const POST_BODIES = {
       </p>
       <p>
         For us, it's all about creating a cake that's delicious from the very
-        first bite, where you can taste all of the flavours – not just sugar. If
+        first bite, where you can taste all of the flavours, not just sugar. If
         this sounds like you, The Little Apron cakes could be the best way to
         satisfy your sweet tooth.
       </p>
@@ -316,8 +316,9 @@ export const POST_BODIES = {
         <li>
           <strong>Bring your cake to room temperature.</strong> Buttercream
           tastes its best when it's not too cold. Take your cake out of the
-          fridge at least 2 hours ahead of serving and place in a shaded area so
-          the icing and sponge can soften.
+          fridge 1 to 2 hours ahead of serving, depending on the heat of the
+          day, and keep it out of direct sunlight so the icing and sponge can
+          soften.
         </li>
       </ul>
 
@@ -412,8 +413,8 @@ export const POST_BODIES = {
       <p>
         No matter which method you choose, planning your cuts ahead of time will
         help make sure everyone that wants cake gets some and it is as mess-free
-        as possible. Leftovers are perfect – a properly sealed cake can be
-        frozen for up to 3 months.
+        as possible. Leftovers are perfect. A properly sealed cake can be frozen
+        for up to 3 months.
       </p>
     </>
   ),

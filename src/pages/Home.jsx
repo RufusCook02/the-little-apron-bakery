@@ -515,8 +515,8 @@ export default function Home() {
             }}
           >
             Every cake is designed to make a celebration feel a little more
-            special. Birthdays, weddings, gender reveals, baby showers — you
-            name it, we have cake for it.
+            special. Birthdays, weddings, gender reveals, baby showers: you name
+            it, we have cake for it.
           </p>
           <p
             style={{
@@ -529,7 +529,7 @@ export default function Home() {
               marginTop: 14,
             }}
           >
-            — Cushla, The Little Apron
+            Cushla, The Little Apron
           </p>
         </div>
       </section>

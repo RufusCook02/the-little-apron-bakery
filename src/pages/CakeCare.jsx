@@ -11,15 +11,15 @@ const sections = [
   },
   {
     heading: 'Storing Before Enjoying',
-    body: 'As our cakes are made of buttercream, they are best kept cool and refrigerated until the event where possible. Please do not leave your cake in any direct sunlight or heat. Cakes should be removed from the fridge 1 to 2 hours prior to consumption or just before putting on display (unless otherwise advised by us). This allows the cake to reach room temperature, which is the perfect temperature to enjoy your cake. If storing overnight in the fridge, wrap two layers of cling film around the box to keep odours from the fridge away from the cake.',
+    body: 'As our cakes are made of buttercream, they are best kept cool and refrigerated until the event where possible. Please do not leave your cake in any direct sunlight or heat. Cakes should be removed from the fridge 1 to 2 hours prior to consumption, depending on the heat of the day, or just before putting on display (unless otherwise advised by us). This allows the cake to reach room temperature, which is the perfect temperature to enjoy your cake. If storing overnight in the fridge, wrap two layers of cling film around the box to keep odours from the fridge away from the cake.',
   },
   {
     heading: 'Floral Arrangements',
-    body: 'Cakes with floral arrangements are best eaten within 24 hours from collection as the flowers may wilt being out of water, especially if it is too hot. If you plan on collecting a cake more than a day in advance that has a floral arrangement, feel free to talk to us about arranging for the flowers to be kept in water and placed on by yourself (with guidance from us) on the day of your event.',
+    body: 'Fresh flowers are for decoration only and should be removed before cutting, unless we have told you they are edible. Real flower stems are wrapped for hygiene purposes before being placed on the cake. Cakes with floral arrangements are best eaten within 24 hours from collection as the flowers may wilt being out of water, especially if it is too hot. If you plan on collecting a cake more than a day in advance that has a floral arrangement, feel free to talk to us about arranging for the flowers to be kept in water and placed on by yourself (with guidance from us) on the day of your event.',
   },
   {
     heading: 'Leftovers',
-    body: 'Once the cake has been cut, leftovers should be wrapped in cling film and/or placed in an airtight container. Preferably in a cool dry place away from direct sunlight. Some cakes that have certain fillings or icing may require the cake/leftovers to be stored in the refrigerator. Cake, if stored properly, can be frozen for up to 2 months.',
+    body: 'Once the cake has been cut, leftovers should be wrapped in cling film and/or placed in an airtight container. Preferably in a cool dry place away from direct sunlight. Some cakes that have certain fillings or icing may require the cake/leftovers to be stored in the refrigerator. Cake, if stored properly, can be frozen for up to 3 months.',
   },
 ]
 
